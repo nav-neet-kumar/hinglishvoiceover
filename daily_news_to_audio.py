@@ -34,6 +34,13 @@ FEEDS = [
 ]
 
 
+def create_gemini_client() -> genai.Client:
+    return genai.Client(
+        api_key=GEMINI_API_KEY,
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
+
+
 def clean_text(raw: str) -> str:
     text = html.unescape(raw or "")
     text = re.sub(r"<[^>]+>", " ", text)
@@ -48,8 +55,9 @@ def is_recent_entry(entry, max_age_hours: int) -> bool:
     return age_seconds <= max_age_hours * 3600
 
 
-def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> str:
-    items = []
+def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> tuple[str, str]:
+    prompt_items = []
+    source_items = []
     seen_titles = set()
     for source_name, url in FEEDS:
         try:
@@ -66,16 +74,29 @@ def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> str
                     continue
                 seen_titles.add(norm)
                 summary = clean_text(entry.get("summary", ""))[:220]
+                link = (entry.get("link") or "").strip()
+                published = clean_text(entry.get("published") or entry.get("updated") or "")
+
                 line = f"- [{source_name}] {title}"
                 if summary:
                     line += f": {summary}"
-                items.append(line)
+                prompt_items.append(line)
+
+                src_block = [f"- [{source_name}] {title}"]
+                if published:
+                    src_block.append(f"  Published: {published}")
+                if link:
+                    src_block.append(f"  URL: {link}")
+                if summary:
+                    src_block.append(f"  Summary: {summary}")
+                source_items.append("\n".join(src_block))
+
                 count += 1
                 if count >= limit_per_feed:
                     break
         except Exception as exc:
             print(f"Warning: failed to fetch {source_name} ({url}): {exc}")
-    return "\n".join(items)
+    return "\n".join(prompt_items), "\n\n".join(source_items)
 
 
 def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3) -> str:
@@ -107,16 +128,14 @@ def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3
 
 
 def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
-    client = genai.Client(
-        api_key=GEMINI_API_KEY,
-        http_options=types.HttpOptions(api_version="v1beta"),
-    )
+    client = create_gemini_client()
     prompt = (
         "You are writing a 1-minute daily tech news video voiceover script (145-170 words) for the channel TechWestNews.\n\n"
         "CONTENT RULES:\n"
         "1. Include AT LEAST 5 distinct, latest tech news stories from the HEADLINES below.\n"
         "2. Focus mostly on India: Indian tech, startups, AI, telecom, government/defense tech, or global tech news directly impacting Indian consumers and tech professionals.\n"
-        "3. NO REPEATS: Do NOT repeat any story already covered in PREVIOUSLY COVERED NEWS below, UNLESS today's headlines contain a genuinely new development/update added to that story (in which case report only the new update).\n\n"
+        "3. NO REPEATS: Do NOT repeat any story already covered in PREVIOUSLY COVERED NEWS below, UNLESS today's headlines contain a genuinely new development/update added to that story (in which case report only the new update).\n"
+        "4. FACTUAL ACCURACY: Use ONLY facts, numbers, and names explicitly present in TODAY'S HEADLINES—do not invent or exaggerate numbers or claims.\n\n"
         "LANGUAGE & FORMAT RULES (CRITICAL):\n"
         "1. Write in natural Indian Hinglish where ALL Hindi words, grammar, verbs, and connectors MUST be in Devanagari script (e.g., है, के, में, से, की, पर, अब, वहीं, करोड़ रुपये), and English tech terms, brand names, and key numbers stay in English script.\n"
         "2. NEVER write Hindi words in Roman/English letters (do NOT write 'hai', 'ki', 'ke', 'mein', 'aapka', 'batao').\n"
@@ -138,6 +157,26 @@ def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
     )
     text = response.text.strip()
     return re.sub(r"[*_`#]+", "", text)
+
+
+def generate_youtube_metadata(script_text: str, today_str: str) -> str:
+    client = create_gemini_client()
+    prompt = (
+        f"Based strictly on the TechWestNews script below ({today_str}), generate YouTube Shorts / Reels posting metadata.\n"
+        "Output ONLY plain text in this exact format (no markdown code fences):\n"
+        "TITLE: <catchy SEO YouTube Shorts title under 90 characters, highlighting top India/tech stories>\n\n"
+        "DESCRIPTION:\n"
+        "<2-line summary + bullet list of the stories covered + 'Follow & Subscribe to TechWestNews for daily tech updates!'>\n\n"
+        "<6-10 relevant hashtags including #Shorts #TechWestNews #TechNews #IndiaTech #AI>\n\n"
+        "TAGS:\n"
+        "<comma-separated keywords for YouTube tags>\n\n"
+        f"SCRIPT:\n{script_text}"
+    )
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
+    )
+    return re.sub(r"[*_`]+", "", response.text).strip()
 
 
 def sanitize_tts_text(text: str) -> str:
@@ -185,11 +224,8 @@ def probe_duration(audio_path: str) -> float:
 
 
 def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bool:
-    client = genai.Client(
-        api_key=GEMINI_API_KEY,
-        http_options=types.HttpOptions(api_version="v1beta"),
-    )
-    voices = ("Puck", "Charon")
+    client = create_gemini_client()
+    voices = ("Fenrir", "Charon")
     delays = (3, 8)
 
     for voice_name in voices:
@@ -199,6 +235,7 @@ def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bo
                     model="gemini-2.5-flash-preview-tts",
                     contents=tts_text,
                     config=types.GenerateContentConfig(
+                        temperature=0.5,
                         response_modalities=["AUDIO"],
                         speech_config=types.SpeechConfig(
                             voice_config=types.VoiceConfig(
@@ -237,7 +274,7 @@ def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bo
                 with open(srt_path, "w", encoding="utf-8") as srt_file:
                     srt_file.write(build_proportional_srt(tts_text, duration))
 
-                print(f"Synthesized natural audio with gemini-2.5-flash-preview-tts ({voice_name}, attempt {attempt})")
+                print(f"Synthesized male audio with gemini-2.5-flash-preview-tts ({voice_name}, attempt {attempt})")
                 return True
             except Exception as exc:
                 print(f"Gemini TTS failed ({voice_name}, attempt {attempt}/{len(delays)}): {exc}")
@@ -248,7 +285,7 @@ def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bo
 
 
 async def synthesize_with_edge_tts(tts_text: str, raw_mp3: str, srt_path: str) -> bool:
-    voices = ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural")
+    voices = ("hi-IN-MadhurNeural",)
     delays = (3, 7)
     for voice in voices:
         for attempt, delay in enumerate(delays, start=1):
@@ -270,7 +307,7 @@ async def synthesize_with_edge_tts(tts_text: str, raw_mp3: str, srt_path: str) -
                 if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
                     with open(srt_path, "w", encoding="utf-8") as srt_file:
                         srt_file.write(submaker.get_srt())
-                    print(f"Synthesized audio with edge-tts ({voice}, attempt {attempt})")
+                    print(f"Synthesized male audio with edge-tts ({voice}, attempt {attempt})")
                     return True
             except Exception as exc:
                 print(f"edge-tts failed ({voice}, attempt {attempt}/{len(delays)}): {exc}")
@@ -315,20 +352,23 @@ async def generate_audio(script_text: str, out_dir: str):
     os.remove(raw_input)
 
 
-def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) -> None:
+def send_to_telegram(today_str: str, script_text: str, youtube_text: str, file_paths: list[str]) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("Skipping Telegram upload: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.")
         return
 
     base_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     try:
-        message = f"TechWestNews ({today_str})\n\n{script_text}"[:4096]
-        resp = requests.post(
-            f"{base_url}/sendMessage",
-            data={"chat_id": TELEGRAM_CHAT_ID, "text": message},
-            timeout=30,
-        )
-        resp.raise_for_status()
+        for header, body in (
+            (f"TechWestNews ({today_str})", script_text),
+            (f"YouTube Metadata ({today_str})", youtube_text),
+        ):
+            resp = requests.post(
+                f"{base_url}/sendMessage",
+                data={"chat_id": TELEGRAM_CHAT_ID, "text": f"{header}\n\n{body}"[:4096]},
+                timeout=30,
+            )
+            resp.raise_for_status()
 
         for file_path in file_paths:
             if not os.path.isfile(file_path):
@@ -341,7 +381,7 @@ def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) ->
                     timeout=60,
                 )
                 doc_resp.raise_for_status()
-        print("Shared script and files to Telegram.")
+        print("Shared script, YouTube metadata, and files to Telegram.")
     except Exception as exc:
         print(f"Warning: Telegram upload failed: {exc}")
 
@@ -351,26 +391,38 @@ async def main():
     out_dir = os.path.join("news", today)
     os.makedirs(out_dir, exist_ok=True)
 
-    headlines = fetch_top_headlines()
+    headlines, sources_text = fetch_top_headlines()
     if not headlines:
         raise RuntimeError("No recent headlines fetched from any RSS feed.")
 
+    sources_path = os.path.join(out_dir, "sources.txt")
+    with open(sources_path, "w", encoding="utf-8") as f:
+        f.write(sources_text)
+
     previous_scripts = get_recent_covered_scripts("news", today)
     script = generate_hinglish_script(headlines, previous_scripts)
+    youtube_text = generate_youtube_metadata(script, today)
 
     audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
     script_path = os.path.join(out_dir, "script.txt")
     with open(script_path, "w", encoding="utf-8") as f:
         f.write(f"AUDIO_URL: {audio_url}\n\n{script}")
 
+    youtube_path = os.path.join(out_dir, "youtube.txt")
+    with open(youtube_path, "w", encoding="utf-8") as f:
+        f.write(youtube_text)
+
     await generate_audio(script, out_dir)
     send_to_telegram(
         today,
         script,
+        youtube_text,
         [
             script_path,
             os.path.join(out_dir, "audio.wav"),
             os.path.join(out_dir, "captions.srt"),
+            youtube_path,
+            sources_path,
         ],
     )
     print(f"Generated daily reel files on {today}")

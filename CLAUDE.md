@@ -5,8 +5,10 @@ This repository hosts the automated daily Hinglish tech news pipeline for **Tech
 ## Daily Generated Inputs (`news/YYYY-MM-DD/`)
 Each day (generated at 8:00 AM IST by `.github/workflows/daily_reel.yml`), `news/YYYY-MM-DD/` contains:
 - `script.txt` — Narration script (Devanagari Hindi + English tech terms, ~1 minute) plus `AUDIO_URL`.
-- `audio.wav` — 24 kHz mono studio-normalized voiceover (`gemini-2.5-flash-preview-tts`).
+- `audio.wav` — 24 kHz mono studio-normalized male voiceover (`gemini-2.5-flash-preview-tts`, `Fenrir`/`Charon`).
 - `captions.srt` — Sentence-level SRT timestamps aligned to `audio.wav`.
+- `sources.txt` — Original RSS headlines, sources, timestamps, URLs, and summaries used to generate `script.txt`.
+- `youtube.txt` — Ready-to-post YouTube Shorts title, description, hashtags, and tags.
 
 ## Brand Logos (`assets/logo/`) — DO NOT Use Plain "TechWestNews" Text Instead of the Logo
 Always use the actual image assets in `assets/logo/`:
@@ -24,5 +26,11 @@ Always use the actual image assets in `assets/logo/`:
 - **Layout & Assembly:**
   - Place `assets/logo/twn-transparent-logo.png` cleanly in the top header safe zone (never replace it with plain text).
   - Reuse the blue theme, caption styling, India map visual elements, and branded follow screen (using `twn-transparent-logo.png`).
-  - Clean `audio.wav` if needed (check/trim dead pauses or `"aa"` artifacts) and keep `captions.srt` synced.
+  - Clean `audio.wav` if needed (check/trim dead pauses or `"aa"` artifacts), add subtle background music (~10–15% under voice), and keep `captions.srt` synced.
   - Generate fresh visuals/story cards for each day's 5+ stories.
+
+## Optional Fact-Check Mode
+If the user says **`fact-check`** (or asks to verify before rendering):
+1. Compare every company name, figure, and claim in `news/<YYYY-MM-DD>/script.txt` against `news/<YYYY-MM-DD>/sources.txt` (and live web search if enabled).
+2. Report a concise story-by-story verification table (`Verified` / `Needs edit` + source link) and flag any discrepancy before rendering the MP4.
+3. Also review/refine `youtube.txt` if any fact changed.
