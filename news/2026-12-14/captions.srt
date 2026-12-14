@@ -1,27 +1,39 @@
 1
-00:00:00,000 --> 00:00:06,493
+00:00:00,000 --> 00:00:07,252
 क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
 2
-00:00:06,493 --> 00:00:18,923
-सबसे पहले Microsoft Azure और Microsoft 365 services में बड़े outage की बात, जिसके कारण India में IndiGo की flights रद्द हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब bank ने services restore कर दी हैं।
+00:00:07,252 --> 00:00:09,298
+सबसे पहले Microsoft Azure की बात।
 
 3
-00:00:18,923 --> 00:00:29,190
-वहीं Meta platforms यानी WhatsApp, Instagram और Facebook पर भी global outage देखने को मिला, जिससे भारत समेत दुनिया भर के users को परेशानी हुई, हालांकि Meta ने अब issue solve कर लिया है।
+00:00:09,298 --> 00:00:19,402
+एक बड़े Azure outage के कारण India में IndiGo की flights cancel हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब services restore कर दी गई हैं।
 
 4
-00:00:29,190 --> 00:00:37,958
-Financial news में Premji Invest ने toys और games brand Skillmatics में 600 करोड़ रुपये का बड़ा investment किया है, जिसमें Asiana Fund और Sofina भी शामिल हैं।
+00:00:19,402 --> 00:00:22,005
+वहीं quick commerce market से बड़ी खबर है।
 
 5
-00:00:37,958 --> 00:00:47,225
-इसके अलावा, quick commerce companies अब price wars से पीछे हटकर profitability और sustainable unit economics पर focus कर रही हैं ताकि dark-store networks बेहतर चल सकें।
+00:00:22,005 --> 00:00:30,931
+अब कंपनियां price wars से पीछे हट रही हैं और profitability पर focus करते हुए sustainable unit economics और dark-store networks को सुधार रही हैं।
 
 6
-00:00:47,225 --> 00:00:56,382
-अंत में Apple से जुड़ी बड़ी खबर, Apple साल 2027 में iPhone के 20 साल पूरे होने पर iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी में है।
+00:00:30,931 --> 00:00:40,415
+Startup funding की दुनिया में, fitness startup FreeFly ने OTP Ventures और Centre Court Capital की अगुवाई में 2.2 million डॉलर का pre-seed round उठाया है।
 
 7
-00:00:56,382 --> 00:01:00,211
+00:00:40,415 --> 00:00:48,908
+दूसरी तरफ, Apple अपने 20th anniversary पर 2027 में iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी कर रहा है।
+
+8
+00:00:48,908 --> 00:00:51,139
+अंत में Meta platforms से जुड़ी खबर।
+
+9
+00:00:51,139 --> 00:00:57,214
+WhatsApp, Instagram और Facebook में global outage देखने को मिला, जिसे Meta ने बाद में fix कर दिया।
+
+10
+00:00:57,214 --> 00:01:01,491
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!

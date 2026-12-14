@@ -2,14 +2,14 @@ AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/ma
 
 क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
-सबसे पहले Microsoft Azure और Microsoft 365 services में बड़े outage की बात, जिसके कारण India में IndiGo की flights रद्द हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब bank ने services restore कर दी हैं।
+सबसे पहले Microsoft Azure की बात। एक बड़े Azure outage के कारण India में IndiGo की flights cancel हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब services restore कर दी गई हैं।
 
-वहीं Meta platforms यानी WhatsApp, Instagram और Facebook पर भी global outage देखने को मिला, जिससे भारत समेत दुनिया भर के users को परेशानी हुई, हालांकि Meta ने अब issue solve कर लिया है।
+वहीं quick commerce market से बड़ी खबर है। अब कंपनियां price wars से पीछे हट रही हैं और profitability पर focus करते हुए sustainable unit economics और dark-store networks को सुधार रही हैं।
 
-Financial news में Premji Invest ने toys और games brand Skillmatics में 600 करोड़ रुपये का बड़ा investment किया है, जिसमें Asiana Fund और Sofina भी शामिल हैं।
+Startup funding की दुनिया में, fitness startup FreeFly ने OTP Ventures और Centre Court Capital की अगुवाई में 2.2 million डॉलर का pre-seed round उठाया है। 
 
-इसके अलावा, quick commerce companies अब price wars से पीछे हटकर profitability और sustainable unit economics पर focus कर रही हैं ताकि dark-store networks बेहतर चल सकें।
+दूसरी तरफ, Apple अपने 20th anniversary पर 2027 में iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी कर रहा है।
 
-अंत में Apple से जुड़ी बड़ी खबर, Apple साल 2027 में iPhone के 20 साल पूरे होने पर iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी में है।
+अंत में Meta platforms से जुड़ी खबर। WhatsApp, Instagram और Facebook में global outage देखने को मिला, जिसे Meta ने बाद में fix कर दिया।
 
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
