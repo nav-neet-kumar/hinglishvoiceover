@@ -1,39 +1,27 @@
 1
-00:00:00,000 --> 00:00:07,252
+00:00:00,000 --> 00:00:07,254
 क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
 2
-00:00:07,252 --> 00:00:09,298
-सबसे पहले Microsoft Azure की बात।
+00:00:07,254 --> 00:00:20,522
+सबसे पहले Microsoft Azure और Microsoft 365 services में एक बड़ा global outage देखने को मिला, जिसकी वजह से India में IndiGo की सैकड़ों flights cancel हुईं और Kotak Mahindra Bank की banking services भी प्रभावित हुईं।
 
 3
-00:00:09,298 --> 00:00:19,402
-एक बड़े Azure outage के कारण India में IndiGo की flights cancel हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब services restore कर दी गई हैं।
+00:00:20,522 --> 00:00:29,388
+हालांकि अब Microsoft ने issue को contain कर लिया है और Kotak Mahindra Bank ने भी अपनी सभी affected services को successfully restore कर दिया है।
 
 4
-00:00:19,402 --> 00:00:22,005
-वहीं quick commerce market से बड़ी खबर है।
+00:00:29,388 --> 00:00:40,609
+वहीं दूसरी खबर Meta से है, जहां WhatsApp, Instagram और Facebook पर global outage की वजह से भारत समेत दुनिया भर के users को problems फेस करनी पड़ीं, जिसे Meta ने बाद में fix कर दिया।
 
 5
-00:00:22,005 --> 00:00:30,931
-अब कंपनियां price wars से पीछे हट रही हैं और profitability पर focus करते हुए sustainable unit economics और dark-store networks को सुधार रही हैं।
+00:00:40,609 --> 00:00:52,575
+Startup funding की बात करें तो Bengaluru की fitness startup FreeFly ने OTP Ventures और Centre Court Capital की अगुआइ में 2.2 million dollars यानी करीब 18 करोड़ रुपये का pre-seed round उठाया है।
 
 6
-00:00:30,931 --> 00:00:40,415
-Startup funding की दुनिया में, fitness startup FreeFly ने OTP Ventures और Centre Court Capital की अगुवाई में 2.2 million डॉलर का pre-seed round उठाया है।
+00:00:52,575 --> 00:01:01,813
+इसके अलावा, Carlsberg India ने अपने IPO के लिए 404 से 425 रुपये का price band तय किया है और कंपनी 24,485 करोड़ रुपये की valuation पर नजर बनाए हुए है।
 
 7
-00:00:40,415 --> 00:00:48,908
-दूसरी तरफ, Apple अपने 20th anniversary पर 2027 में iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी कर रहा है।
-
-8
-00:00:48,908 --> 00:00:51,139
-अंत में Meta platforms से जुड़ी खबर।
-
-9
-00:00:51,139 --> 00:00:57,214
-WhatsApp, Instagram और Facebook में global outage देखने को मिला, जिसे Meta ने बाद में fix कर दिया।
-
-10
-00:00:57,214 --> 00:01:01,491
+00:01:01,813 --> 00:01:06,091
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
