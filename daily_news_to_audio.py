@@ -1,7 +1,11 @@
 import asyncio
+import calendar
 import datetime
+import html
 import os
+import re
 import subprocess
+import time
 import edge_tts
 import feedparser
 from google import genai
@@ -9,38 +13,123 @@ from google import genai
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 GITHUB_USER = "nav-neet-kumar"
 REPO_NAME = "hinglishvoiceover"
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 FEEDS = [
-    "https://techcrunch.com/feed/",
-    "https://www.theverge.com/rss/index.xml",
-    "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    ("Google News India Tech", "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"),
+    ("Livemint Tech", "https://www.livemint.com/rss/technology"),
+    ("Indian Express Tech", "https://indianexpress.com/section/technology/feed/"),
+    ("Inc42", "https://inc42.com/feed/"),
+    ("Entrackr", "https://entrackr.com/rss"),
+    ("TechCrunch", "https://techcrunch.com/feed/"),
+    ("The Verge", "https://www.theverge.com/rss/index.xml"),
+    ("BBC Tech", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
 ]
 
-def fetch_top_headlines(limit_per_feed=3):
+
+def clean_text(raw: str) -> str:
+    text = html.unescape(raw or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def is_recent_entry(entry, max_age_hours: int) -> bool:
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return True
+    age_seconds = time.time() - calendar.timegm(parsed)
+    return age_seconds <= max_age_hours * 3600
+
+
+def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> str:
     items = []
-    for url in FEEDS:
-        feed = feedparser.parse(url)
-        for entry in feed.entries[:limit_per_feed]:
-            items.append(f"- {entry.get('title', '')}: {entry.get('summary', '')[:250]}")
+    seen_titles = set()
+    for source_name, url in FEEDS:
+        try:
+            feed = feedparser.parse(url)
+            count = 0
+            for entry in feed.entries:
+                if not is_recent_entry(entry, max_age_hours):
+                    continue
+                title = clean_text(entry.get("title", ""))
+                if not title:
+                    continue
+                norm = title.lower()
+                if norm in seen_titles:
+                    continue
+                seen_titles.add(norm)
+                summary = clean_text(entry.get("summary", ""))[:220]
+                line = f"- [{source_name}] {title}"
+                if summary:
+                    line += f": {summary}"
+                items.append(line)
+                count += 1
+                if count >= limit_per_feed:
+                    break
+        except Exception as exc:
+            print(f"Warning: failed to fetch {source_name} ({url}): {exc}")
     return "\n".join(items)
 
-def generate_hinglish_script(headlines_text: str) -> str:
+
+def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3) -> str:
+    if not os.path.isdir(news_root):
+        return "None"
+
+    date_dirs = sorted(
+        (
+            d for d in os.listdir(news_root)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)
+            and d < today_str
+            and os.path.isfile(os.path.join(news_root, d, "script.txt"))
+        ),
+        reverse=True,
+    )[:max_days]
+
+    if not date_dirs:
+        return "None"
+
+    sections = []
+    for d in date_dirs:
+        script_path = os.path.join(news_root, d, "script.txt")
+        with open(script_path, "r", encoding="utf-8") as f:
+            lines = [line for line in f.read().splitlines() if not line.startswith("AUDIO_URL:")]
+        body = "\n".join(lines).strip()
+        if body:
+            sections.append(f"[{d}]\n{body}")
+    return "\n\n".join(sections) if sections else "None"
+
+
+def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
     client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = (
-        "Pick the single most viral, interesting tech/AI story from the headlines below and write a "
-        "45-second Instagram Reel voiceover script (around 100-120 words).\n\n"
-        "STRICT RULES:\n"
-        "1. Write in natural Indian Hinglish where Hindi words are written in Devanagari script and "
-        "English tech terms/brand names stay in English script (e.g., 'Windows में एक नया AI feature आया है').\n"
-        "2. Start with a strong 3-second hook.\n"
-        "3. Output ONLY the spoken narration text—no stage directions, emojis, hashtags, or labels.\n\n"
-        f"HEADLINES:\n{headlines_text}"
+        "You are writing a 1-minute daily tech news video voiceover script (155-185 words) for the channel TechWestNews.\n\n"
+        "CONTENT RULES:\n"
+        "1. Include AT LEAST 5 distinct, latest tech news stories from the HEADLINES below.\n"
+        "2. Focus mostly on India: Indian tech, startups, AI, telecom, government/defense tech, or global tech news directly impacting Indian consumers and tech professionals.\n"
+        "3. NO REPEATS: Do NOT repeat any story already covered in PREVIOUSLY COVERED NEWS below, UNLESS today's headlines contain a genuinely new development/update added to that story (in which case report only the new update).\n\n"
+        "LANGUAGE & FORMAT RULES (CRITICAL):\n"
+        "1. Write in natural Indian Hinglish where ALL Hindi words, grammar, verbs, and connectors MUST be in Devanagari script (e.g., है, के, में, से, की, पर, अब, वहीं, करोड़ रुपये), and English tech terms, brand names, and key numbers stay in English script.\n"
+        "2. NEVER write Hindi words in Roman/English letters (do NOT write 'hai', 'ki', 'ke', 'mein', 'aapka', 'batao').\n"
+        "3. Start with a hook in this style:\n"
+        "   क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं\n"
+        "4. Connect the 5+ stories smoothly in short, punchy paragraphs (2-3 sentences each) like:\n"
+        "   सबसे पहले Microsoft Azure की बात। दुनिया भर में Azure services में outage देखने को मिला, जिसका असर IndiGo की flight operations पर भी पड़ा। Microsoft के मुताबिक, issue fix किया जा रहा है और services restore हो रही हैं।\n"
+        "   अब India की बड़ी खबर, Kanpur में देश का पहला Military Drone Technology Hub लॉन्च हुआ है। यहां AI, robotics और advanced drone technology पर काम होगा।\n"
+        "   Startup news में Bengaluru की aerospace startup Nabhdrishti ने 77 करोड़ रुपये की funding जुटाई है।\n"
+        "5. End with this exact CTA:\n"
+        "   ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!\n"
+        "6. Output ONLY the spoken narration text—no numbering, bullets, markdown, emojis, hashtags, or stage directions.\n\n"
+        f"PREVIOUSLY COVERED NEWS (DO NOT REPEAT):\n{previous_scripts}\n\n"
+        f"TODAY'S HEADLINES:\n{headlines_text}"
     )
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt,
     )
-    return response.text.strip()
+    text = response.text.strip()
+    return re.sub(r"[*_`#]+", "", text)
+
 
 async def generate_audio(script_text: str, out_dir: str):
     raw_mp3 = os.path.join(out_dir, "raw_voice.mp3")
@@ -76,14 +165,18 @@ async def generate_audio(script_text: str, out_dir: str):
     ], check=True)
     os.remove(raw_mp3)
 
+
 async def main():
-    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-    today = datetime.datetime.now(ist).date().isoformat()
+    today = datetime.datetime.now(IST).date().isoformat()
     out_dir = os.path.join("news", today)
     os.makedirs(out_dir, exist_ok=True)
 
     headlines = fetch_top_headlines()
-    script = generate_hinglish_script(headlines)
+    if not headlines:
+        raise RuntimeError("No recent headlines fetched from any RSS feed.")
+
+    previous_scripts = get_recent_covered_scripts("news", today)
+    script = generate_hinglish_script(headlines, previous_scripts)
 
     audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
     with open(os.path.join(out_dir, "script.txt"), "w", encoding="utf-8") as f:
@@ -91,6 +184,7 @@ async def main():
 
     await generate_audio(script, out_dir)
     print(f"Generated daily reel files on {today}")
+
 
 if __name__ == "__main__":
     asyncio.run(main())
