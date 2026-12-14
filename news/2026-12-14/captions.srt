@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:09,096
+क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
+
+2
+00:00:09,046 --> 00:00:13,508
+सबसे पहले Microsoft Azure और Meta platforms की बात।
+
+3
+00:00:13,508 --> 00:00:24,769
+Microsoft के Azure storage infrastructure में आई दिक्कत के बाद अब company ने issue को contain कर लिया है और assure किया है कि customer data बिल्कुल safe है।
+
+4
+00:00:24,769 --> 00:00:33,421
+वहीं Meta-owned WhatsApp, Instagram और Facebook में भी global disruption देखने को मिला, जिसे अब resolve कर लिया गया है।
+
+5
+00:00:33,421 --> 00:00:45,230
+अब India की बड़ी खबर, Kotak Mahindra Bank ने suspicious cloud activity के बाद प्रभावित सभी banking services को पूरी तरह restore कर लिया है, जिसमें UPI भी शामिल है।
+
+6
+00:00:45,230 --> 00:00:55,822
+Startup funding की बात करें तो Mumbai की toys और games brand Skillmatics ने Premji Invest के नेतृत्व में 600 करोड़ रुपये का भारी investment जुटाया है।
+
+7
+00:00:55,822 --> 00:01:07,478
+Global tech updates में Apple अपने iPhone के 20 साल पूरे होने पर 2027 में AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी में है।
+
+8
+00:01:07,478 --> 00:01:12,445
+ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
+
