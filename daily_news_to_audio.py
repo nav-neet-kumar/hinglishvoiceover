@@ -159,26 +159,6 @@ def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
     return re.sub(r"[*_`#]+", "", text)
 
 
-def generate_youtube_metadata(script_text: str, today_str: str) -> str:
-    client = create_gemini_client()
-    prompt = (
-        f"Based strictly on the TechWestNews script below ({today_str}), generate YouTube Shorts / Reels posting metadata.\n"
-        "Output ONLY plain text in this exact format (no markdown code fences):\n"
-        "TITLE: <catchy SEO YouTube Shorts title under 90 characters, highlighting top India/tech stories>\n\n"
-        "DESCRIPTION:\n"
-        "<2-line summary + bullet list of the stories covered + 'Follow & Subscribe to TechWestNews for daily tech updates!'>\n\n"
-        "<6-10 relevant hashtags including #Shorts #TechWestNews #TechNews #IndiaTech #AI>\n\n"
-        "TAGS:\n"
-        "<comma-separated keywords for YouTube tags>\n\n"
-        f"SCRIPT:\n{script_text}"
-    )
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-    )
-    return re.sub(r"[*_`]+", "", response.text).strip()
-
-
 def sanitize_tts_text(text: str) -> str:
     cleaned = text.replace("&", " and ").replace("<", " ").replace(">", " ")
     cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", cleaned)
@@ -352,23 +332,19 @@ async def generate_audio(script_text: str, out_dir: str):
     os.remove(raw_input)
 
 
-def send_to_telegram(today_str: str, script_text: str, youtube_text: str, file_paths: list[str]) -> None:
+def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("Skipping Telegram upload: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.")
         return
 
     base_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     try:
-        for header, body in (
-            (f"TechWestNews ({today_str})", script_text),
-            (f"YouTube Metadata ({today_str})", youtube_text),
-        ):
-            resp = requests.post(
-                f"{base_url}/sendMessage",
-                data={"chat_id": TELEGRAM_CHAT_ID, "text": f"{header}\n\n{body}"[:4096]},
-                timeout=30,
-            )
-            resp.raise_for_status()
+        resp = requests.post(
+            f"{base_url}/sendMessage",
+            data={"chat_id": TELEGRAM_CHAT_ID, "text": f"TechWestNews ({today_str})\n\n{script_text}"[:4096]},
+            timeout=30,
+        )
+        resp.raise_for_status()
 
         for file_path in file_paths:
             if not os.path.isfile(file_path):
@@ -381,7 +357,7 @@ def send_to_telegram(today_str: str, script_text: str, youtube_text: str, file_p
                     timeout=60,
                 )
                 doc_resp.raise_for_status()
-        print("Shared script, YouTube metadata, and files to Telegram.")
+        print("Shared script and files to Telegram.")
     except Exception as exc:
         print(f"Warning: Telegram upload failed: {exc}")
 
@@ -401,28 +377,20 @@ async def main():
 
     previous_scripts = get_recent_covered_scripts("news", today)
     script = generate_hinglish_script(headlines, previous_scripts)
-    youtube_text = generate_youtube_metadata(script, today)
 
     audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
     script_path = os.path.join(out_dir, "script.txt")
     with open(script_path, "w", encoding="utf-8") as f:
         f.write(f"AUDIO_URL: {audio_url}\n\n{script}")
 
-    youtube_path = os.path.join(out_dir, "youtube.txt")
-    with open(youtube_path, "w", encoding="utf-8") as f:
-        f.write(youtube_text)
-
     await generate_audio(script, out_dir)
     send_to_telegram(
         today,
         script,
-        youtube_text,
         [
             script_path,
             os.path.join(out_dir, "audio.wav"),
             os.path.join(out_dir, "captions.srt"),
-            youtube_path,
-            sources_path,
         ],
     )
     print(f"Generated daily reel files on {today}")
