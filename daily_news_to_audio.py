@@ -104,9 +104,12 @@ def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3
 
 
 def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(
+        api_key=GEMINI_API_KEY,
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
     prompt = (
-        "You are writing a 1-minute daily tech news video voiceover script (155-185 words) for the channel TechWestNews.\n\n"
+        "You are writing a 1-minute daily tech news video voiceover script (145-170 words) for the channel TechWestNews.\n\n"
         "CONTENT RULES:\n"
         "1. Include AT LEAST 5 distinct, latest tech news stories from the HEADLINES below.\n"
         "2. Focus mostly on India: Indian tech, startups, AI, telecom, government/defense tech, or global tech news directly impacting Indian consumers and tech professionals.\n"
@@ -179,7 +182,10 @@ def probe_duration(audio_path: str) -> float:
 
 
 def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bool:
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(
+        api_key=GEMINI_API_KEY,
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
     voices = ("Puck", "Charon")
     delays = (3, 8)
 
@@ -300,7 +306,7 @@ async def generate_audio(script_text: str, out_dir: str):
         filters = f"atempo={gtts_tempo},highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=11"
 
     subprocess.run(
-        ["ffmpeg", "-y", "-i", raw_input, "-af", filters, final_wav],
+        ["ffmpeg", "-y", "-i", raw_input, "-af", filters, "-ar", "24000", final_wav],
         check=True,
     )
     os.remove(raw_input)
