@@ -1,15 +1,15 @@
 AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/main/news/2026-12-14/audio.wav
 
-क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं। 
+क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
-शुरुआत करते हैं बड़ी खबर से। Microsoft Azure में आए severe outage के कारण भारत में IndiGo की flights cancel हुईं और Kotak Mahindra Bank की banking services भी temporarily disrupt हुईं, हालांकि अब issue contain कर लिया गया है। 
+सबसे पहले Microsoft Azure और Microsoft 365 services में बड़े outage की बात, जिसके कारण India में IndiGo की flights रद्द हुईं और Kotak Mahindra Bank की services भी प्रभावित हुईं, हालांकि अब bank ने services restore कर दी हैं।
 
-इसी बीच Meta के platforms यानी WhatsApp, Instagram और Facebook पर भी अचानक outage देखने को मिला, जिससे users को काफी परेशानी हुई, लेकिन Meta ने अब सभी issues को successfully resolve कर लिया है। 
+वहीं Meta platforms यानी WhatsApp, Instagram और Facebook पर भी global outage देखने को मिला, जिससे भारत समेत दुनिया भर के users को परेशानी हुई, हालांकि Meta ने अब issue solve कर लिया है।
 
-Quick commerce space से जुड़ी एक और अहम खबर सामने आई है। report के मुताबिक, अब quick commerce companies price wars से पीछे हट रही हैं और अपनी profitability, sustainable unit economics और dark-store networks पर focus कर रही हैं। 
+Financial news में Premji Invest ने toys और games brand Skillmatics में 600 करोड़ रुपये का बड़ा investment किया है, जिसमें Asiana Fund और Sofina भी शामिल हैं।
 
-Startup ecosystem में, Bengaluru की fitness startup FreeFly ने OTP Ventures और Centre Court Capital की अगुआइ में 2.2 million dollars का pre-seed round उठाया है। 
+इसके अलावा, quick commerce companies अब price wars से पीछे हटकर profitability और sustainable unit economics पर focus कर रही हैं ताकि dark-store networks बेहतर चल सकें।
 
-अंत में AI की बात। Anthropic के CEO Dario Amodei ने एक interview में माना है कि AI models के अंदर असल में क्या होता है, यह अभी भी पूरी तरह से unpredictable है और किसी को ठीक से नहीं पता। 
+अंत में Apple से जुड़ी बड़ी खबर, Apple साल 2027 में iPhone के 20 साल पूरे होने पर iPhone 20, AI smart glasses और camera-equipped AirPods लॉन्च करने की तैयारी में है।
 
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
