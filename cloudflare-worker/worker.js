@@ -1,0 +1,84 @@
+const GITHUB_DISPATCH_URL =
+  "https://api.github.com/repos/nav-neet-kumar/hinglishvoiceover/actions/workflows/daily_reel.yml/dispatches";
+
+async function sendTelegramMessage(botToken, chatId, text) {
+  await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text }),
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method !== "POST") {
+      return new Response("OK", { status: 200 });
+    }
+
+    if (env.WEBHOOK_SECRET) {
+      const incomingSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
+      if (incomingSecret !== env.WEBHOOK_SECRET) {
+        return new Response("Unauthorized", { status: 401 });
+      }
+    }
+
+    let update;
+    try {
+      update = await request.json();
+    } catch {
+      return new Response("Bad Request", { status: 400 });
+    }
+
+    const message = update.message || update.channel_post;
+    if (!message || !message.text) {
+      return new Response("OK", { status: 200 });
+    }
+
+    const chatId = String(message.chat?.id ?? "");
+    if (chatId !== String(env.TELEGRAM_CHAT_ID)) {
+      return new Response("OK", { status: 200 });
+    }
+
+    const command = message.text.trim().split(/\s+/)[0].split("@")[0].toLowerCase();
+
+    if (command === "/start" || command === "/help") {
+      await sendTelegramMessage(
+        env.TELEGRAM_BOT_TOKEN,
+        chatId,
+        "TechWestNews bot is ready. Send /run or /news to generate today's script, audio.wav, and captions.srt."
+      );
+      return new Response("OK", { status: 200 });
+    }
+
+    if (command === "/run" || command === "/news") {
+      const ghResp = await fetch(GITHUB_DISPATCH_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_PAT}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "User-Agent": "TechWestNews-Telegram-Worker",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: JSON.stringify({ ref: "main" }),
+      });
+
+      if (ghResp.ok) {
+        await sendTelegramMessage(
+          env.TELEGRAM_BOT_TOKEN,
+          chatId,
+          "Started Daily Tech Reel Audio! Files will arrive here in ~1 minute."
+        );
+      } else {
+        const errText = (await ghResp.text()).slice(0, 300);
+        await sendTelegramMessage(
+          env.TELEGRAM_BOT_TOKEN,
+          chatId,
+          `Failed to start workflow (GitHub ${ghResp.status}): ${errText}`
+        );
+      }
+    }
+
+    return new Response("OK", { status: 200 });
+  },
+};
