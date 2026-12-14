@@ -12,8 +12,11 @@ import feedparser
 from google import genai
 from google.genai import types
 from gtts import gTTS
+import requests
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GITHUB_USER = "nav-neet-kumar"
 REPO_NAME = "hinglishvoiceover"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -312,6 +315,37 @@ async def generate_audio(script_text: str, out_dir: str):
     os.remove(raw_input)
 
 
+def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) -> None:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("Skipping Telegram upload: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.")
+        return
+
+    base_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    try:
+        message = f"TechWestNews ({today_str})\n\n{script_text}"[:4096]
+        resp = requests.post(
+            f"{base_url}/sendMessage",
+            data={"chat_id": TELEGRAM_CHAT_ID, "text": message},
+            timeout=30,
+        )
+        resp.raise_for_status()
+
+        for file_path in file_paths:
+            if not os.path.isfile(file_path):
+                continue
+            with open(file_path, "rb") as f:
+                doc_resp = requests.post(
+                    f"{base_url}/sendDocument",
+                    data={"chat_id": TELEGRAM_CHAT_ID},
+                    files={"document": (os.path.basename(file_path), f)},
+                    timeout=60,
+                )
+                doc_resp.raise_for_status()
+        print("Shared script and files to Telegram.")
+    except Exception as exc:
+        print(f"Warning: Telegram upload failed: {exc}")
+
+
 async def main():
     today = datetime.datetime.now(IST).date().isoformat()
     out_dir = os.path.join("news", today)
@@ -325,10 +359,20 @@ async def main():
     script = generate_hinglish_script(headlines, previous_scripts)
 
     audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
-    with open(os.path.join(out_dir, "script.txt"), "w", encoding="utf-8") as f:
+    script_path = os.path.join(out_dir, "script.txt")
+    with open(script_path, "w", encoding="utf-8") as f:
         f.write(f"AUDIO_URL: {audio_url}\n\n{script}")
 
     await generate_audio(script, out_dir)
+    send_to_telegram(
+        today,
+        script,
+        [
+            script_path,
+            os.path.join(out_dir, "audio.wav"),
+            os.path.join(out_dir, "captions.srt"),
+        ],
+    )
     print(f"Generated daily reel files on {today}")
 
 
