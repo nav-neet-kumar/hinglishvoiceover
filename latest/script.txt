@@ -1,9 +1,0 @@
-AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/main/latest/final_voice.mp3
-
-AI banane waale khud nahi jaante ki unke models kaam kaise karte hain! 
-
-Anthropic ke CEO ne ek shocking sach reveal kiya hai. Unhone bataya ki AI ko train karna ek bridge banane jaisa nahi, balki ek paudha ugane jaisa hai. Humein yeh toh pata hai ki ise paani aur khaad kaise deni hai, lekin yeh andar se grow kaise kar raha hai, yeh kisi ko nahi pata! 
-
-Socho, agar AI black box ban chuka hai aur iske creators ko bhi nahi pata ki yeh andar kya soch raha hai, toh yeh humaare future ke liye kitna dangerous ho sakta hai? 
-
-Is baare mein aapka kya kehna hai, comments mein batao!

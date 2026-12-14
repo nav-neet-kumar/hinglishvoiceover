@@ -44,7 +44,7 @@ def generate_hinglish_script(headlines_text: str) -> str:
 
 async def generate_audio(script_text: str, out_dir: str):
     raw_mp3 = os.path.join(out_dir, "raw_voice.mp3")
-    final_mp3 = os.path.join(out_dir, "final_voice.mp3")
+    final_wav = os.path.join(out_dir, "audio.wav")
     srt_path = os.path.join(out_dir, "captions.srt")
 
     communicate = edge_tts.Communicate(
@@ -72,23 +72,25 @@ async def generate_audio(script_text: str, out_dir: str):
             "equalizer=f=9000:width_type=h:width=2000:g=3,"
             "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
         ),
-        final_mp3,
+        final_wav,
     ], check=True)
     os.remove(raw_mp3)
 
 async def main():
-    out_dir = "latest"
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    today = datetime.datetime.now(ist).date().isoformat()
+    out_dir = os.path.join("news", today)
     os.makedirs(out_dir, exist_ok=True)
 
     headlines = fetch_top_headlines()
     script = generate_hinglish_script(headlines)
 
-    audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/latest/final_voice.mp3"
+    audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
     with open(os.path.join(out_dir, "script.txt"), "w", encoding="utf-8") as f:
         f.write(f"AUDIO_URL: {audio_url}\n\n{script}")
 
     await generate_audio(script, out_dir)
-    print(f"Generated daily reel files on {datetime.date.today().isoformat()}")
+    print(f"Generated daily reel files on {today}")
 
 if __name__ == "__main__":
     asyncio.run(main())
