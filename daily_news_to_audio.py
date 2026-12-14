@@ -9,6 +9,7 @@ import time
 import edge_tts
 import feedparser
 from google import genai
+from gtts import gTTS
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 GITHUB_USER = "nav-neet-kumar"
@@ -131,38 +132,109 @@ def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
     return re.sub(r"[*_`#]+", "", text)
 
 
+def sanitize_tts_text(text: str) -> str:
+    cleaned = text.replace("&", " and ").replace("<", " ").replace(">", " ")
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", cleaned)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
+def format_srt_time(seconds: float) -> str:
+    total_ms = max(0, int(round(seconds * 1000)))
+    hours, rem = divmod(total_ms, 3600000)
+    minutes, rem = divmod(rem, 60000)
+    secs, ms = divmod(rem, 1000)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d},{ms:03d}"
+
+
+def build_proportional_srt(text: str, total_seconds: float) -> str:
+    parts = [s.strip() for s in re.split(r"(?<=[।.!?])\s+|\n+", text) if s.strip()]
+    if not parts:
+        parts = [text.strip()]
+    weights = [max(len(p), 1) for p in parts]
+    total_weight = sum(weights)
+    cursor = 0.0
+    blocks = []
+    for idx, (sentence, weight) in enumerate(zip(parts, weights), start=1):
+        duration = total_seconds * (weight / total_weight)
+        start = cursor
+        end = min(total_seconds, cursor + duration)
+        cursor = end
+        blocks.append(f"{idx}\n{format_srt_time(start)} --> {format_srt_time(end)}\n{sentence}\n")
+    return "\n".join(blocks)
+
+
+async def synthesize_with_edge_tts(tts_text: str, raw_mp3: str, srt_path: str) -> bool:
+    voices = ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural")
+    delays = (3, 7, 15)
+    for voice in voices:
+        for attempt, delay in enumerate(delays, start=1):
+            try:
+                communicate = edge_tts.Communicate(
+                    text=tts_text,
+                    voice=voice,
+                    rate="+14%",
+                    pitch="+3Hz",
+                )
+                submaker = edge_tts.SubMaker()
+                with open(raw_mp3, "wb") as audio_file:
+                    async for chunk in communicate.stream():
+                        if chunk["type"] == "audio":
+                            audio_file.write(chunk["data"])
+                        elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
+                            submaker.feed(chunk)
+
+                if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
+                    with open(srt_path, "w", encoding="utf-8") as srt_file:
+                        srt_file.write(submaker.get_srt())
+                    print(f"Synthesized audio with edge-tts ({voice}, attempt {attempt})")
+                    return True
+            except Exception as exc:
+                print(f"edge-tts failed ({voice}, attempt {attempt}/{len(delays)}): {exc}")
+                if os.path.exists(raw_mp3):
+                    os.remove(raw_mp3)
+                await asyncio.sleep(delay)
+    return False
+
+
+def synthesize_with_gtts(tts_text: str, raw_mp3: str, srt_path: str, tempo: float = 1.12):
+    print("Falling back to gTTS for audio synthesis...")
+    gTTS(text=tts_text, lang="hi", tld="co.in").save(raw_mp3)
+    probe = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", raw_mp3,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    raw_duration = float(probe.stdout.strip())
+    with open(srt_path, "w", encoding="utf-8") as srt_file:
+        srt_file.write(build_proportional_srt(tts_text, raw_duration / tempo))
+
+
 async def generate_audio(script_text: str, out_dir: str):
     raw_mp3 = os.path.join(out_dir, "raw_voice.mp3")
     final_wav = os.path.join(out_dir, "audio.wav")
     srt_path = os.path.join(out_dir, "captions.srt")
 
-    communicate = edge_tts.Communicate(
-        text=script_text,
-        voice="hi-IN-MadhurNeural",
-        rate="+14%",
-        pitch="+3Hz",
+    tts_text = sanitize_tts_text(script_text)
+    used_edge = await synthesize_with_edge_tts(tts_text, raw_mp3, srt_path)
+
+    filters = (
+        "equalizer=f=120:width_type=h:width=80:g=4,"
+        "equalizer=f=9000:width_type=h:width=2000:g=3,"
+        "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
     )
-    submaker = edge_tts.SubMaker()
+    if not used_edge:
+        gtts_tempo = 1.12
+        synthesize_with_gtts(tts_text, raw_mp3, srt_path, tempo=gtts_tempo)
+        filters = f"atempo={gtts_tempo}," + filters
 
-    with open(raw_mp3, "wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
-                submaker.feed(chunk)
-
-    with open(srt_path, "w", encoding="utf-8") as srt_file:
-        srt_file.write(submaker.get_srt())
-
-    subprocess.run([
-        "ffmpeg", "-y", "-i", raw_mp3,
-        "-af", (
-            "equalizer=f=120:width_type=h:width=80:g=4,"
-            "equalizer=f=9000:width_type=h:width=2000:g=3,"
-            "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
-        ),
-        final_wav,
-    ], check=True)
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", raw_mp3, "-af", filters, final_wav],
+        check=True,
+    )
     os.remove(raw_mp3)
 
 
