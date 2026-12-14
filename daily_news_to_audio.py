@@ -6,9 +6,11 @@ import os
 import re
 import subprocess
 import time
+import wave
 import edge_tts
 import feedparser
 from google import genai
+from google.genai import types
 from gtts import gTTS
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -113,7 +115,7 @@ def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
         "1. Write in natural Indian Hinglish where ALL Hindi words, grammar, verbs, and connectors MUST be in Devanagari script (e.g., है, के, में, से, की, पर, अब, वहीं, करोड़ रुपये), and English tech terms, brand names, and key numbers stay in English script.\n"
         "2. NEVER write Hindi words in Roman/English letters (do NOT write 'hai', 'ki', 'ke', 'mein', 'aapka', 'batao').\n"
         "3. Start with a hook in this style:\n"
-        "   क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं\n"
+        "   क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।\n"
         "4. Connect the 5+ stories smoothly in short, punchy paragraphs (2-3 sentences each) like:\n"
         "   सबसे पहले Microsoft Azure की बात। दुनिया भर में Azure services में outage देखने को मिला, जिसका असर IndiGo की flight operations पर भी पड़ा। Microsoft के मुताबिक, issue fix किया जा रहा है और services restore हो रही हैं।\n"
         "   अब India की बड़ी खबर, Kanpur में देश का पहला Military Drone Technology Hub लॉन्च हुआ है। यहां AI, robotics और advanced drone technology पर काम होगा।\n"
@@ -163,17 +165,90 @@ def build_proportional_srt(text: str, total_seconds: float) -> str:
     return "\n".join(blocks)
 
 
+def probe_duration(audio_path: str) -> float:
+    probe = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", audio_path,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return float(probe.stdout.strip())
+
+
+def synthesize_with_gemini_tts(tts_text: str, raw_wav: str, srt_path: str) -> bool:
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    voices = ("Puck", "Charon")
+    delays = (3, 8)
+
+    for voice_name in voices:
+        for attempt, delay in enumerate(delays, start=1):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash-preview-tts",
+                    contents=tts_text,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                    voice_name=voice_name,
+                                )
+                            )
+                        ),
+                    ),
+                )
+
+                audio_bytes = None
+                sample_rate = 24000
+                for candidate in response.candidates or []:
+                    for part in candidate.content.parts or []:
+                        if part.inline_data and part.inline_data.data:
+                            audio_bytes = part.inline_data.data
+                            mime = part.inline_data.mime_type or ""
+                            match = re.search(r"rate=(\d+)", mime)
+                            if match:
+                                sample_rate = int(match.group(1))
+                            break
+                    if audio_bytes:
+                        break
+
+                if not audio_bytes:
+                    raise ValueError("Gemini TTS returned empty audio.")
+
+                with wave.open(raw_wav, "wb") as wav_file:
+                    wav_file.setnchannels(1)
+                    wav_file.setsampwidth(2)
+                    wav_file.setframerate(sample_rate)
+                    wav_file.writeframes(audio_bytes)
+
+                duration = len(audio_bytes) / (sample_rate * 2)
+                with open(srt_path, "w", encoding="utf-8") as srt_file:
+                    srt_file.write(build_proportional_srt(tts_text, duration))
+
+                print(f"Synthesized natural audio with gemini-2.5-flash-preview-tts ({voice_name}, attempt {attempt})")
+                return True
+            except Exception as exc:
+                print(f"Gemini TTS failed ({voice_name}, attempt {attempt}/{len(delays)}): {exc}")
+                if os.path.exists(raw_wav):
+                    os.remove(raw_wav)
+                time.sleep(delay)
+    return False
+
+
 async def synthesize_with_edge_tts(tts_text: str, raw_mp3: str, srt_path: str) -> bool:
     voices = ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural")
-    delays = (3, 7, 15)
+    delays = (3, 7)
     for voice in voices:
         for attempt, delay in enumerate(delays, start=1):
             try:
                 communicate = edge_tts.Communicate(
                     text=tts_text,
                     voice=voice,
-                    rate="+14%",
-                    pitch="+3Hz",
+                    rate="+4%",
+                    pitch="+0Hz",
                 )
                 submaker = edge_tts.SubMaker()
                 with open(raw_mp3, "wb") as audio_file:
@@ -199,43 +274,36 @@ async def synthesize_with_edge_tts(tts_text: str, raw_mp3: str, srt_path: str) -
 def synthesize_with_gtts(tts_text: str, raw_mp3: str, srt_path: str, tempo: float = 1.12):
     print("Falling back to gTTS for audio synthesis...")
     gTTS(text=tts_text, lang="hi", tld="co.in").save(raw_mp3)
-    probe = subprocess.run(
-        [
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=noprint_wrappers=1:nokey=1", raw_mp3,
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    raw_duration = float(probe.stdout.strip())
+    raw_duration = probe_duration(raw_mp3)
     with open(srt_path, "w", encoding="utf-8") as srt_file:
         srt_file.write(build_proportional_srt(tts_text, raw_duration / tempo))
 
 
 async def generate_audio(script_text: str, out_dir: str):
+    raw_wav = os.path.join(out_dir, "raw_voice.wav")
     raw_mp3 = os.path.join(out_dir, "raw_voice.mp3")
     final_wav = os.path.join(out_dir, "audio.wav")
     srt_path = os.path.join(out_dir, "captions.srt")
 
     tts_text = sanitize_tts_text(script_text)
-    used_edge = await synthesize_with_edge_tts(tts_text, raw_mp3, srt_path)
 
-    filters = (
-        "equalizer=f=120:width_type=h:width=80:g=4,"
-        "equalizer=f=9000:width_type=h:width=2000:g=3,"
-        "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
-    )
-    if not used_edge:
+    if synthesize_with_gemini_tts(tts_text, raw_wav, srt_path):
+        raw_input = raw_wav
+        filters = "highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=11"
+    elif await synthesize_with_edge_tts(tts_text, raw_mp3, srt_path):
+        raw_input = raw_mp3
+        filters = "highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=11"
+    else:
         gtts_tempo = 1.12
         synthesize_with_gtts(tts_text, raw_mp3, srt_path, tempo=gtts_tempo)
-        filters = f"atempo={gtts_tempo}," + filters
+        raw_input = raw_mp3
+        filters = f"atempo={gtts_tempo},highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=11"
 
     subprocess.run(
-        ["ffmpeg", "-y", "-i", raw_mp3, "-af", filters, final_wav],
+        ["ffmpeg", "-y", "-i", raw_input, "-af", filters, final_wav],
         check=True,
     )
-    os.remove(raw_mp3)
+    os.remove(raw_input)
 
 
 async def main():
