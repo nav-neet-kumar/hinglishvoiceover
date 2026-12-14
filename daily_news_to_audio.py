@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.parse
 import wave
 import edge_tts
 import feedparser
@@ -17,6 +18,7 @@ import requests
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+CUSTOM_TOPIC = os.environ.get("CUSTOM_TOPIC", "").strip()
 GITHUB_USER = "nav-neet-kumar"
 REPO_NAME = "hinglishvoiceover"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -47,6 +49,11 @@ def clean_text(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def slugify_topic(topic: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
+    return slug[:40].strip("-") or "topic"
+
+
 def is_recent_entry(entry, max_age_hours: int) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
@@ -55,16 +62,20 @@ def is_recent_entry(entry, max_age_hours: int) -> bool:
     return age_seconds <= max_age_hours * 3600
 
 
-def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> tuple[str, str]:
+def collect_feed_entries(
+    feeds: list[tuple[str, str]],
+    limit_per_feed: int,
+    max_age_hours: int | None,
+) -> tuple[str, str]:
     prompt_items = []
     source_items = []
     seen_titles = set()
-    for source_name, url in FEEDS:
+    for source_name, url in feeds:
         try:
             feed = feedparser.parse(url)
             count = 0
             for entry in feed.entries:
-                if not is_recent_entry(entry, max_age_hours):
+                if max_age_hours is not None and not is_recent_entry(entry, max_age_hours):
                     continue
                 title = clean_text(entry.get("title", ""))
                 if not title:
@@ -99,6 +110,19 @@ def fetch_top_headlines(limit_per_feed: int = 5, max_age_hours: int = 48) -> tup
     return "\n".join(prompt_items), "\n\n".join(source_items)
 
 
+def fetch_top_headlines(topic: str = "") -> tuple[str, str]:
+    if topic:
+        query = urllib.parse.quote_plus(topic)
+        search_feeds = [
+            ("Google News Topic Search", f"https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"),
+        ]
+        headlines, sources = collect_feed_entries(search_feeds, limit_per_feed=15, max_age_hours=168)
+        if not headlines:
+            headlines, sources = collect_feed_entries(search_feeds, limit_per_feed=15, max_age_hours=None)
+        return headlines, sources
+    return collect_feed_entries(FEEDS, limit_per_feed=5, max_age_hours=48)
+
+
 def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3) -> str:
     if not os.path.isdir(news_root):
         return "None"
@@ -127,28 +151,40 @@ def get_recent_covered_scripts(news_root: str, today_str: str, max_days: int = 3
     return "\n\n".join(sections) if sections else "None"
 
 
-def generate_hinglish_script(headlines_text: str, previous_scripts: str) -> str:
+def generate_hinglish_script(headlines_text: str, previous_scripts: str, topic: str = "") -> str:
     client = create_gemini_client()
+    if topic:
+        content_rules = (
+            f"CONTENT RULES:\n"
+            f"1. Write a focused, engaging 1-minute script on this specific topic: '{topic}'.\n"
+            f"2. Highlight the key updates, consumer/tech impact, and India relevance using ONLY facts, numbers, and names from TODAY'S HEADLINES below.\n"
+        )
+        history_block = ""
+    else:
+        content_rules = (
+            "CONTENT RULES:\n"
+            "1. Include AT LEAST 5 distinct, latest tech news stories from the HEADLINES below.\n"
+            "2. Focus mostly on India: Indian tech, startups, AI, telecom, government/defense tech, or global tech news directly impacting Indian consumers and tech professionals.\n"
+            "3. NO REPEATS: Do NOT repeat any story already covered in PREVIOUSLY COVERED NEWS below, UNLESS today's headlines contain a genuinely new development/update added to that story (in which case report only the new update).\n"
+            "4. FACTUAL ACCURACY: Use ONLY facts, numbers, and names explicitly present in TODAY'S HEADLINES—do not invent or exaggerate numbers or claims.\n\n"
+        )
+        history_block = f"PREVIOUSLY COVERED NEWS (DO NOT REPEAT):\n{previous_scripts}\n\n"
+
     prompt = (
         "You are writing a 1-minute daily tech news video voiceover script (145-170 words) for the channel TechWestNews.\n\n"
-        "CONTENT RULES:\n"
-        "1. Include AT LEAST 5 distinct, latest tech news stories from the HEADLINES below.\n"
-        "2. Focus mostly on India: Indian tech, startups, AI, telecom, government/defense tech, or global tech news directly impacting Indian consumers and tech professionals.\n"
-        "3. NO REPEATS: Do NOT repeat any story already covered in PREVIOUSLY COVERED NEWS below, UNLESS today's headlines contain a genuinely new development/update added to that story (in which case report only the new update).\n"
-        "4. FACTUAL ACCURACY: Use ONLY facts, numbers, and names explicitly present in TODAY'S HEADLINES—do not invent or exaggerate numbers or claims.\n\n"
+        f"{content_rules}"
         "LANGUAGE & FORMAT RULES (CRITICAL):\n"
         "1. Write in natural Indian Hinglish where ALL Hindi words, grammar, verbs, and connectors MUST be in Devanagari script (e.g., है, के, में, से, की, पर, अब, वहीं, करोड़ रुपये), and English tech terms, brand names, and key numbers stay in English script.\n"
         "2. NEVER write Hindi words in Roman/English letters (do NOT write 'hai', 'ki', 'ke', 'mein', 'aapka', 'batao').\n"
         "3. Start with a hook in this style:\n"
         "   क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।\n"
-        "4. Connect the 5+ stories smoothly in short, punchy paragraphs (2-3 sentences each) like:\n"
+        "4. Connect points smoothly in short, punchy paragraphs (2-3 sentences each) like:\n"
         "   सबसे पहले Microsoft Azure की बात। दुनिया भर में Azure services में outage देखने को मिला, जिसका असर IndiGo की flight operations पर भी पड़ा। Microsoft के मुताबिक, issue fix किया जा रहा है और services restore हो रही हैं।\n"
         "   अब India की बड़ी खबर, Kanpur में देश का पहला Military Drone Technology Hub लॉन्च हुआ है। यहां AI, robotics और advanced drone technology पर काम होगा।\n"
-        "   Startup news में Bengaluru की aerospace startup Nabhdrishti ने 77 करोड़ रुपये की funding जुटाई है।\n"
         "5. End with this exact CTA:\n"
         "   ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!\n"
         "6. Output ONLY the spoken narration text—no numbering, bullets, markdown, emojis, hashtags, or stage directions.\n\n"
-        f"PREVIOUSLY COVERED NEWS (DO NOT REPEAT):\n{previous_scripts}\n\n"
+        f"{history_block}"
         f"TODAY'S HEADLINES:\n{headlines_text}"
     )
     response = client.models.generate_content(
@@ -173,20 +209,35 @@ def format_srt_time(seconds: float) -> str:
     return f"{hours:02d}:{minutes:02d}:{secs:02d},{ms:03d}"
 
 
-def build_proportional_srt(text: str, total_seconds: float) -> str:
-    parts = [s.strip() for s in re.split(r"(?<=[।.!?])\s+|\n+", text) if s.strip()]
-    if not parts:
-        parts = [text.strip()]
-    weights = [max(len(p), 1) for p in parts]
+def chunk_sentence(sentence: str, target_words: int = 4) -> list[str]:
+    words = sentence.split()
+    if len(words) <= target_words + 1:
+        return [sentence]
+    chunks = [
+        " ".join(words[i:i + target_words])
+        for i in range(0, len(words), target_words)
+    ]
+    if len(chunks) > 1 and len(chunks[-1].split()) == 1:
+        chunks[-2] = f"{chunks[-2]} {chunks[-1]}"
+        chunks.pop()
+    return chunks
+
+
+def build_proportional_srt(text: str, total_seconds: float, target_words: int = 4) -> str:
+    sentences = [s.strip() for s in re.split(r"(?<=[।.!?])\s+|\n+", text) if s.strip()]
+    if not sentences:
+        sentences = [text.strip()]
+    chunks = [chunk for sentence in sentences for chunk in chunk_sentence(sentence, target_words)]
+    weights = [max(len(c), 1) for c in chunks]
     total_weight = sum(weights)
     cursor = 0.0
     blocks = []
-    for idx, (sentence, weight) in enumerate(zip(parts, weights), start=1):
+    for idx, (chunk, weight) in enumerate(zip(chunks, weights), start=1):
         duration = total_seconds * (weight / total_weight)
         start = cursor
         end = min(total_seconds, cursor + duration)
         cursor = end
-        blocks.append(f"{idx}\n{format_srt_time(start)} --> {format_srt_time(end)}\n{sentence}\n")
+        blocks.append(f"{idx}\n{format_srt_time(start)} --> {format_srt_time(end)}\n{chunk}\n")
     return "\n".join(blocks)
 
 
@@ -332,7 +383,7 @@ async def generate_audio(script_text: str, out_dir: str):
     os.remove(raw_input)
 
 
-def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) -> None:
+def send_to_telegram(label: str, script_text: str, file_paths: list[str]) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("Skipping Telegram upload: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.")
         return
@@ -341,7 +392,7 @@ def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) ->
     try:
         resp = requests.post(
             f"{base_url}/sendMessage",
-            data={"chat_id": TELEGRAM_CHAT_ID, "text": f"TechWestNews ({today_str})\n\n{script_text}"[:4096]},
+            data={"chat_id": TELEGRAM_CHAT_ID, "text": f"TechWestNews ({label})\n\n{script_text}"[:4096]},
             timeout=30,
         )
         resp.raise_for_status()
@@ -364,10 +415,11 @@ def send_to_telegram(today_str: str, script_text: str, file_paths: list[str]) ->
 
 async def main():
     today = datetime.datetime.now(IST).date().isoformat()
-    out_dir = os.path.join("news", today)
+    folder_name = f"{today}-{slugify_topic(CUSTOM_TOPIC)}" if CUSTOM_TOPIC else today
+    out_dir = os.path.join("news", folder_name)
     os.makedirs(out_dir, exist_ok=True)
 
-    headlines, sources_text = fetch_top_headlines()
+    headlines, sources_text = fetch_top_headlines(topic=CUSTOM_TOPIC)
     if not headlines:
         raise RuntimeError("No recent headlines fetched from any RSS feed.")
 
@@ -375,17 +427,18 @@ async def main():
     with open(sources_path, "w", encoding="utf-8") as f:
         f.write(sources_text)
 
-    previous_scripts = get_recent_covered_scripts("news", today)
-    script = generate_hinglish_script(headlines, previous_scripts)
+    previous_scripts = "" if CUSTOM_TOPIC else get_recent_covered_scripts("news", today)
+    script = generate_hinglish_script(headlines, previous_scripts, topic=CUSTOM_TOPIC)
 
-    audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{today}/audio.wav"
+    audio_url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/main/news/{folder_name}/audio.wav"
     script_path = os.path.join(out_dir, "script.txt")
     with open(script_path, "w", encoding="utf-8") as f:
         f.write(f"AUDIO_URL: {audio_url}\n\n{script}")
 
     await generate_audio(script, out_dir)
+    label = f"{today} | {CUSTOM_TOPIC}" if CUSTOM_TOPIC else today
     send_to_telegram(
-        today,
+        label,
         script,
         [
             script_path,
@@ -393,7 +446,7 @@ async def main():
             os.path.join(out_dir, "captions.srt"),
         ],
     )
-    print(f"Generated daily reel files on {today}")
+    print(f"Generated reel files in news/{folder_name}")
 
 
 if __name__ == "__main__":

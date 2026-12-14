@@ -9,6 +9,37 @@ async function sendTelegramMessage(botToken, chatId, text) {
   });
 }
 
+async function triggerWorkflow(env, chatId, topic = "") {
+  const payload = topic ? { ref: "main", inputs: { topic } } : { ref: "main" };
+  const ghResp = await fetch(GITHUB_DISPATCH_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_PAT}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "TechWestNews-Telegram-Worker",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (ghResp.ok) {
+    const label = topic ? `topic "${topic}"` : "Daily Tech Reel Audio";
+    await sendTelegramMessage(
+      env.TELEGRAM_BOT_TOKEN,
+      chatId,
+      `Started ${label}! Files will arrive here in ~1 minute.`
+    );
+  } else {
+    const errText = (await ghResp.text()).slice(0, 300);
+    await sendTelegramMessage(
+      env.TELEGRAM_BOT_TOKEN,
+      chatId,
+      `Failed to start workflow (GitHub ${ghResp.status}): ${errText}`
+    );
+  }
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") {
@@ -39,44 +70,36 @@ export default {
       return new Response("OK", { status: 200 });
     }
 
-    const command = message.text.trim().split(/\s+/)[0].split("@")[0].toLowerCase();
+    const trimmed = message.text.trim();
+    const firstSpace = trimmed.search(/\s/);
+    const rawCmd = firstSpace === -1 ? trimmed : trimmed.slice(0, firstSpace);
+    const command = rawCmd.split("@")[0].toLowerCase();
+    const argText = firstSpace === -1 ? "" : trimmed.slice(firstSpace).trim();
 
     if (command === "/start" || command === "/help") {
       await sendTelegramMessage(
         env.TELEGRAM_BOT_TOKEN,
         chatId,
-        "TechWestNews bot is ready. Send /run or /news to generate today's script, audio.wav, and captions.srt."
+        "TechWestNews bot commands:\n• /run or /news — Daily 5-story tech roundup\n• /topic <subject> — Custom Reel on any tech topic"
       );
       return new Response("OK", { status: 200 });
     }
 
     if (command === "/run" || command === "/news") {
-      const ghResp = await fetch(GITHUB_DISPATCH_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${env.GITHUB_PAT}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-          "User-Agent": "TechWestNews-Telegram-Worker",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        body: JSON.stringify({ ref: "main" }),
-      });
+      await triggerWorkflow(env, chatId);
+      return new Response("OK", { status: 200 });
+    }
 
-      if (ghResp.ok) {
+    if (command === "/topic") {
+      if (!argText) {
         await sendTelegramMessage(
           env.TELEGRAM_BOT_TOKEN,
           chatId,
-          "Started Daily Tech Reel Audio! Files will arrive here in ~1 minute."
+          "Usage: /topic <subject>\nExample: /topic India AI semiconductor chip news"
         );
-      } else {
-        const errText = (await ghResp.text()).slice(0, 300);
-        await sendTelegramMessage(
-          env.TELEGRAM_BOT_TOKEN,
-          chatId,
-          `Failed to start workflow (GitHub ${ghResp.status}): ${errText}`
-        );
+        return new Response("OK", { status: 200 });
       }
+      await triggerWorkflow(env, chatId, argText.slice(0, 200));
     }
 
     return new Response("OK", { status: 200 });

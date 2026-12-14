@@ -3,7 +3,12 @@ name: Daily Tech Reel Audio
 on:
   schedule:
     - cron: '30 2 * * *'   # Runs daily at 02:30 UTC (8:00 AM IST)
-  workflow_dispatch:        # Lets you trigger it manually anytime
+  workflow_dispatch:        # Lets you trigger it manually or from Telegram
+    inputs:
+      topic:
+        description: 'Optional custom topic (leave blank for daily RSS roundup)'
+        required: false
+        default: ''
 
 permissions:
   contents: write           # Grants permission to save news/ files back to the repo
@@ -32,6 +37,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CUSTOM_TOPIC: ${{ inputs.topic }}
         run: python daily_news_to_audio.py
 
       - name: Commit generated files to repo
