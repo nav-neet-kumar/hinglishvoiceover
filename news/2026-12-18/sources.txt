@@ -1,52 +1,66 @@
-- [Google News India Tech] 1st Match, Bangkok, December 18, 2026, Thailand Tri-Nation T20I Series - Cricinfo
-  Published: Fri, 18 Dec 2026 02:48:48 GMT
-  URL: https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTnRJU0g2YkdEa2lJMzZsSG9aVUZfQjVZS1FwQURHTC0zd011OUl3OGJjTG5Ea3hTOTQ3eEcySUFRcHZTUUw1bDdtM0VBOTU4ekhvQW00b2pWVEVRcFNVdXFnci1ZSnI4c1g5X2hJRTJ2eldzZ001NDRlcDlKSkVHZF8tblF1THdjcXpORDlxX0lfVW5QZGVPdWdkbDZNSmxCQ2NYc0huWFlBam52NGliLTdocTN4NTBlSVNUUXNkelNBeWJ5M0JpSHZ1eFhKakc0T0E?oc=5
-  Summary: 1st Match, Bangkok, December 18, 2026, Thailand Tri-Nation T20I Series Cricinfo
+- [Google News India Tech] Playing XI - NZ-W vs BAN-W 1st ODI | Bangladesh Women tour of New Zealand Squad - Cricinfo
+  Published: Thu, 17 Dec 2026 22:38:33 GMT
+  URL: https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYVJocnhNelVfUXYwclBWZENBMWNaeHU4Q05WMlRyNHdsLURmMjNZQ3BXeXVDNjlqSzItdjhIVHF0ZjF1RUQ1NEprWWxvMGhKRTdxZnFMNnNhZGQxUG9xR0RsWlN2SFhjbFl6RUFqaXJFM1I4Y1pOX2xrQS1FaHd3LUx2RmpIWExtWFU3NktoTFVxRDNOS2xuT2VKQ0tvUFR3ZExUcUlmZjN6OWRITjFVcE0zU3ZSYlZndDRaYkdRNnA5MjhBTUhueHVwUkVCd1hLOEJzajBVN3FmaEczaFdQQ0ZmQV9FNlM2T0NB?oc=5
+  Summary: Playing XI - NZ-W vs BAN-W 1st ODI | Bangladesh Women tour of New Zealand Squad Cricinfo
 
-- [Google News India Tech] Google AI Studio new features: 3 changes for builders - NeoTeo
-  Published: Wed, 16 Dec 2026 05:35:40 GMT
-  URL: https://news.google.com/rss/articles/CBMilgFBVV95cUxQQ0hBVS1WZWE0SnZTbUxfWGpCbURIOGlnTENFRGF3QUk5YkgtWlowMHQtLWU2NGFJbTZGc0tha2s3RG5IdzdZZDU5cURMTWVwbTF1cmp0TFAxWjJ5ZmtxMGNEeDZzWU4yYUZLaGZLbGNQRjZXUlI3REhqaGp1c0JkQzhYV0NOZUl3cWRoeGoxaklxT3JUaXc?oc=5
-  Summary: Google AI Studio new features: 3 changes for builders NeoTeo Google AI Studio: Publish more, see your data, track usage Google for Developers Blog Google will let users publish 10 apps for free via Antigravity TestingCat
+- [Google News India Tech] PAW19 vs SLW19 Cricket Scorecard, 1st Semi-Final at Dubai, December 18, 2026 - Cricinfo
+  Published: Fri, 18 Dec 2026 03:56:36 GMT
+  URL: https://news.google.com/rss/articles/CBMi_gFBVV95cUxOREZldnJHaWhDWDZmbXR2cTFjSkk3Wl9vRTQyVFF1SVdOakREbEphMjRzMVAySGRzSkxqTzE5OFVvWGV1YTh3SXdqM29lOVBnc3c5c05ZR1BWV096bEdONVdDQ2ZaZE1ZMUJjYWJBWTFGLWF2TXVzYmRWME90VUpfNFFmTVcyaWtVZld5R1ZOME5vX2liVjdjTHhMeXJDOXYycmxKOVd6b1h6c0ZDWGJrTF9qMWxVQzczbm5paW4ycWFwTEczU2d2RDRNeEF5UWlGd3lLZG15UUpXTHQxNVlrZGdoQWtuMzBaMEgxdWMwcTR2LXVLQllxQk1yVGhLZw?oc=5
+  Summary: PAW19 vs SLW19 Cricket Scorecard, 1st Semi-Final at Dubai, December 18, 2026 Cricinfo
 
-- [Google News India Tech] Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks - Crypto Briefing
-  Published: Thu, 17 Dec 2026 17:32:58 GMT
-  URL: https://news.google.com/rss/articles/CBMigwFBVV95cUxNanZ3NHphLUkyN2dvYmFmZmd5WUNYMkhMaTFnVkY4eHFudVd3SGxLYzVYQXBGZG5kVFhEZWl6ZTRMY2IxVXgtOXg3ekt3TU9QaUd0QUhDenlPMW5CQi14Q19HMFRTeThRS3J6cXVhekNlVUduNGhGbnY3Y2g1TTdCT0VnRQ?oc=5
-  Summary: Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks Crypto Briefing Introducing EmbeddingGemma for Biomedicine blog.google Google brings multimodal AI embeddings to healthcare with new open 
+- [Google News India Tech] Google’s EmbeddingGemma for Biomedicine lifts MedGemma 2 - R&D World
+  Published: Thu, 17 Dec 2026 18:45:12 GMT
+  URL: https://news.google.com/rss/articles/CBMijgFBVV95cUxNSG1wbmJfQVYtbl9fcEJFNE1KQTZycTJHQ0x5WTQ0RTRUVjJXRFliV1B6NG5ZY2N5d1dzbVdrbjl1ZXdSWFBGbkZTTU1ETGtEMGQ2RUhlQkRrUktEMi1pUFh6Z1FOSGFTYkJBV1k3aXJncVJZSkJNLVJobEJtNmZ6VnU3QWN5cEJWNzhBVHlB?oc=5
+  Summary: Google’s EmbeddingGemma for Biomedicine lifts MedGemma 2 R&D World Google brings multimodal AI embeddings to healthcare with new open model EmbeddingGemma for Biomedicine Firstpost What Google brings to the crowded healt
 
 - [Google News India Tech] Apple's Self Service Repair program expands to India - GSMArena.com news - GSMArena.com
   Published: Thu, 17 Dec 2026 19:02:02 GMT
   URL: https://news.google.com/rss/articles/CBMie0FVX3lxTE8xMDk1bVFwMUxEM3NhWXJWYVh0MjhzZ3dTMkZVTFJ1Wk5HbkhCZ0N4eTdpZVRHdEZDUjV1U2tRNl9ZRjgzVlFvVVFKLWZhTmhhUGVSMmdWV29UUlRWN2JnaU5rWnpmLUlkYkpWSUlSQi1nd1BSbnhLZ1VtRdIBd0FVX3lxTE1FU1N4V3BFb2xSWXRGTHozUXNwN0d5MjktSnN3MlZkSWNRZVN6MHRYMURfUktFd0lTZE5lZGxKaHVHV1p2UU5nOWFrUGlFTnNEUVNhNHZWdHJBejhMQmFKOTl5YU5aMGxtN0dWWjMxYURkdjJJM1dj?oc=5
   Summary: Apple's Self Service Repair program expands to India - GSMArena.com news GSMArena.com Apple launches self-repair programme in India, lets users buy genuine parts and tools Telegraph India You can now fix your iPhone or M
 
-- [Google News India Tech] vivo V80 FE launched in India - GSMArena.com news - GSMArena.com
-  Published: Thu, 17 Dec 2026 11:19:02 GMT
-  URL: https://news.google.com/rss/articles/CBMid0FVX3lxTE5RcW9JaldJSGFZbGdMa1NVVW15NjQ1X2hWcHJSLXQwakoxQ0VRUkFvZ0t2cGhLWWVGdk5kSUV5YTktbWdRWngwYzNUSFRHQThMWWVBbHB5aFNYRnljdmZqSVZlWEdjTG1fSG5INW9hbnVqU3A2bUFB0gF2QVVfeXFMUHVCS3kyWkZ4c05iUnRGWjNjcGhSMkI4eHRIQzhKSlVqRzlnWXVVc1RLWGpGZ2ZkX0FCMmw1dDliQ3VIQTBNYjdJY09kQ3BEdmRCdlhxYUFwRFYzWFdrVlJidEZ1bzZQd0RCUXFudGxOMm5OS3dFQQ?oc=5
-  Summary: vivo V80 FE launched in India - GSMArena.com news GSMArena.com Vivo V80 FE Review: ZEISS Cameras Give the FE a New Reason to Stand Out iDiva Vivo launches V80 FE in India with Dimensity processor and Sony sensor The Hind
+- [Google News India Tech] Google Patches 22 Critical Chrome Vulnerabilities, More Than Triple the Previous Update; Windows, Mac, and Android Users Urged to Update Now - BigGo Finance
+  Published: Thu, 17 Dec 2026 02:06:00 GMT
+  URL: https://news.google.com/rss/articles/CBMidkFVX3lxTE5seS1rZ2FWV1VacjVBci1VUnZNTGxVY0x4WXJPOWJtNVJDWkxqUDhDdmJtRDBsVHRKREVTOUdZWkJKZWNUcU1meERTaHRuZ0pRVXVaZW1NeGNHa3JBLWZrdm1qMnBuM2xWVUJhQS1yYlcxQm41d1E?oc=5
+  Summary: Google Patches 22 Critical Chrome Vulnerabilities, More Than Triple the Previous Update; Windows, Mac, and Android Users Urged to Update Now BigGo Finance Chrome update fixes 236 security flaws, 22 of them critical Malwa
+
+- [Economic Times Tech] India’s Tech Roundtable | Will Phones and Laptops Cost More in 2027?
+  Published: Fri, 18 Dec 2026 13:03:02 +0530
+  URL: https://economictimes.indiatimes.com/tech/tech-and-gadgets/indias-tech-roundtable-will-phones-and-laptops-cost-more-in-2027/videoshow/136843407.cms
+
+- [Economic Times Tech] Qualcomm confirms it is cutting jobs
+  Published: Fri, 18 Dec 2026 12:55:02 +0530
+  URL: https://economictimes.indiatimes.com/tech/technology/qualcomm-confirms-it-is-cutting-jobs/articleshow/136843237.cms
+  Summary: Reuters exclusively reported in October that Qualcomm would cut jobs globally in a "performance-focused reduction" following its annual employee reviews, citing a staff memo from CEO Cristiano Amon, which Reuters reviewe
+
+- [Economic Times Tech] Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal, sources say
+  Published: Fri, 18 Dec 2026 12:38:30 +0530
+  URL: https://economictimes.indiatimes.com/tech/technology/huawei-targets-over-2-million-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say/articleshow/136842918.cms
+  Summary: The previously unreported target shows the ambition of one of China's leading technology companies to challenge Nvidia, whose processors have long underpinned the global AI boom, although Huawei cannot yet replace the US
+
+- [Economic Times Tech] Five takeaways from US commerce chief Howard Lutnick's Senate hearing on Nvidia, chips
+  Published: Fri, 18 Dec 2026 09:28:48 +0530
+  URL: https://economictimes.indiatimes.com/tech/technology/five-takeaways-from-us-commerce-chiefs-senate-hearing-on-nvidia-chips/articleshow/136838897.cms
+  Summary: US Commerce Secretary Howard Lutnick was grilled before a Senate committee Thursday as lawmakers from both sides of the aisle questioned how his department managed the sale of advanced chips key to developing AI. Here ar
 
 - [Economic Times Tech] Meta plans enterprise version of Muse AI assistant in first half of 2027
   Published: Fri, 18 Dec 2026 08:57:42 +0530
   URL: https://economictimes.indiatimes.com/tech/artificial-intelligence/meta-plans-enterprise-version-of-muse-ai-assistant-in-first-half-of-2027/articleshow/136838526.cms
   Summary: Meta Platforms is planning to launch an enterprise version of its Muse artificial intelligence assistant in the first half of 2027, The Information reported on Thursday, citing an internal memo from Chief Product Officer
 
-- [Economic Times Tech] "Welcome baby Leo!": Mark Zuckerberg, Priscilla Chan welcome their fourth child
-  Published: Fri, 18 Dec 2026 08:20:37 +0530
-  URL: https://economictimes.indiatimes.com/tech/technology/welcome-baby-leo-mark-zuckerberg-priscilla-chan-welcome-their-fourth-child/articleshow/136837754.cms
-  Summary: Meta founder Mark Zuckerberg and his wife, Priscilla Chan, have welcomed their fourth child, a baby boy named Leo.
+- [Livemint Tech] Samsung Galaxy S27 Ultra may have bigger camera bump than S27 Pro, leaked CAD renders reveal
+  Published: Fri, 18 Dec 2026 13:56:54 +0530
+  URL: https://www.livemint.com/technology/gadgets/samsung-galaxy-s27-ultra-may-have-bigger-camera-bump-than-s27-pro-leaked-cad-renders-reveal-11797580579751.html
+  Summary: Samsung Galaxy S27 Ultra's camera bump could measure 4.56mm, making it slightly thicker than the rumoured Galaxy S27 Pro, according to leaked CAD renders shared by tipster Ice Universe.
 
-- [Economic Times Tech] Cash App operator Block Inc. fined nearly $1B for 'willfully' ignoring money laundering policies
-  Published: Fri, 18 Dec 2026 08:18:20 +0530
-  URL: https://economictimes.indiatimes.com/tech/technology/cash-app-operator-block-inc-fined-nearly-1b-for-willfully-ignoring-money-laundering-policies/articleshow/136837802.cms
-  Summary: The charges against Block show the company was routinely a conduit for financial and sex crimes and executives did absolutely nothing about it for years. When the company's risk and compliance employees would flag that t
+- [Livemint Tech] South Korea eyes AI exports as foreign interest grows, deputy PM says
+  Published: Fri, 18 Dec 2026 12:33:48 +0530
+  URL: https://www.livemint.com/technology/south-korea-eyes-ai-exports-as-foreign-interest-grows-deputy-pm-says-11797577428946.html
+  Summary: SOUTHKOREA-AI/ (PIX):South Korea eyes AI exports as foreign interest grows, deputy PM says
 
-- [Economic Times Tech] AI startup Mercor confirms second cyberattack this year after Anthropic pause
-  Published: Fri, 18 Dec 2026 07:51:42 +0530
-  URL: https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause/articleshow/136837596.cms
-  Summary: Mercor faced a cyberattack, its CEO said on Thursday, a day after Forbes reported that Anthropic suspended its work with the AI startup, marking a second instance of a security breach this year.
-
-- [Economic Times Tech] New York City approves safety bill regulating Amazon package deliveries
-  Published: Fri, 18 Dec 2026 07:45:44 +0530
-  URL: https://economictimes.indiatimes.com/tech/technology/new-york-city-approves-safety-bill-regulating-amazon-package-deliveries/articleshow/136837520.cms
-  Summary: Amazon had loudly opposed the new rules that regulate the so-called "last-mile" delivery warehouses that have multiplied across the city, saying compliance could lead to longer, slower delivery routes and higher labor an
+- [Livemint Tech] 2026 was the year more people stood up to Big Tech and pushed back against AI proliferation
+  Published: Fri, 18 Dec 2026 10:32:18 +0530
+  URL: https://www.livemint.com/technology/2026-was-the-year-more-people-stood-up-to-big-tech-and-pushed-back-against-ai-proliferation-11797570139317.html
+  Summary: 2026 was the year more people stood up to Big Tech and pushed back against AI proliferation
 
 - [Livemint Tech] Meta CEO Mark Zuckerberg, wife Priscilla Chan welcome first son Leo; couple now have four children
   Published: Fri, 18 Dec 2026 08:52:42 +0530
@@ -58,70 +72,75 @@
   URL: https://www.livemint.com/technology/finland-says-russian-intelligence-targeted-government-workers-signal-accounts-11797510986920.html
   Summary: Finland says Russian intelligence targeted government workers’ Signal accounts
 
-- [Livemint Tech] Bank of Baroda services down? Customers flag net banking disruptions, app glitches; bank suggests alternative channels
-  Published: Thu, 17 Dec 2026 17:16:20 +0530
-  URL: https://www.livemint.com/technology/bank-of-baroda-services-down-customers-flag-net-banking-disruptions-app-glitches-bank-suggests-alternative-channels-11797507526062.html
-  Summary: Bank of Baroda customers have reported disruptions to net banking and mobile app services, with some claiming outages lasting up to three days. Downdetector recorded a spike in complaints on December 17. In an X post, th
+- [Indian Express Tech] Anthropic makes Claude more useful with voice commands and multilingual support
+  Published: Fri, 18 Dec 2026 03:03:18 +0000
+  URL: https://indianexpress.com/article/technology/artificial-intelligence/anthropic-makes-claude-more-useful-with-voice-commands-and-multilingual-support-11010771/
 
-- [Livemint Tech] Nothing hikes Phone 4a, 4a Pro prices by ₹2,000 in India from December 23: Check revised rates, variants and details
-  Published: Thu, 17 Dec 2026 16:42:23 +0530
-  URL: https://www.livemint.com/technology/nothing-hikes-phone-4a-4a-pro-prices-by-2-000-in-india-from-december-23-check-revised-rates-variants-and-details-11797504477614.html
-  Summary: Nothing is raising prices of its Phone 4a and Phone 4a Pro smartphones by ₹2,000 across all variants from December 23 in India. The hike comes as Xiaomi and Samsung also revise prices of select devices.
+- [Indian Express Tech] Cut off from Nvidia, China’s AI companies fear becoming ‘cannon fodder’
+  Published: Fri, 18 Dec 2026 02:42:45 +0000
+  URL: https://indianexpress.com/article/technology/artificial-intelligence/cut-off-from-nvidia-chinas-ai-companies-fear-becoming-cannon-fodder-11010748/
 
-- [Livemint Tech] Sustainable tech funding rebounds as investors make fewer, bigger bets
-  Published: Thu, 17 Dec 2026 16:37:06 +0530
-  URL: https://www.livemint.com/technology/sustainable-tech-funding-rebounds-as-investors-make-fewer-bigger-bets-11797505626950.html
-  Summary: TECH-SUSTAINABLE/FINANCE (GRAPHIC):GRAPHIC-Sustainable tech funding rebounds as investors make fewer, bigger bets
+- [Indian Express Tech] Anna’s Archive shuts down for good? What to know about controversial shadow library site
+  Published: Thu, 17 Dec 2026 13:18:25 +0000
+  URL: https://indianexpress.com/article/technology/tech-news-technology/annas-archive-goes-offline-what-to-know-shadow-library-11010259/
 
-- [Inc42] Indian Gaming In 2027, ixigo Checks Into Yatra & More
-  Published: Fri, 18 Dec 2026 02:30:24 +0000
-  URL: https://inc42.com/buzz/indian-gaming-in-2027-ixigo-checks-into-yatra-more/
-  Summary: The Great Indian Gaming Respawn It was a painful 2026 for the Indian gaming ecosystem. RMG died, funding tanked to…
+- [Indian Express Tech] Apple brings Self Service Repair to India, lets users buy genuine device parts
+  Published: Thu, 17 Dec 2026 10:38:11 +0000
+  URL: https://indianexpress.com/article/technology/apple-brings-self-service-repair-to-india-11009969/
 
-- [Inc42] Apple Partners Servify To Bring Self-Service Repair Option To India
-  Published: Thu, 17 Dec 2026 20:52:44 +0000
-  URL: https://inc42.com/buzz/apple-partners-servify-to-bring-self-service-repair-option-to-india/
-  Summary: Apple has partnered with device management platform Servify to expand its repair and service options in India. As part of…
+- [Indian Express Tech] Meta employees to have monthly AI token budgets amid rising costs: Report
+  Published: Thu, 17 Dec 2026 10:37:42 +0000
+  URL: https://indianexpress.com/article/technology/tech-news-technology/meta-employees-monthly-ai-token-budgets-rising-costs-report-11009979/
 
-- [Inc42] Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training
-  Published: Thu, 17 Dec 2026 20:21:49 +0000
-  URL: https://inc42.com/resources/music-labels-challenge-openais-use-of-copyrighted-material-for-training/
-  Summary: Multiple Indian music labels, including T Series, Warner Music India, Universal Music India and Sony Music Entertainment India, have reportedly…
+- [Inc42] Playbook Partners To Invest Over ₹100 Cr In Royal Challengers Bengaluru
+  Published: Fri, 18 Dec 2026 08:08:49 +0000
+  URL: https://inc42.com/buzz/playbook-partners-to-invest-over-%e2%82%b9100-cr-in-royal-challengers-bengaluru/
+  Summary: VC firm Playbook Partners is investing over ₹100 Cr in Times Cricket LLP, the investment vehicle through which the Times…
 
-- [Inc42] Inside Groww’s AI Plan: CTO Neeraj Singh On Building Within SEBI’s Lines
-  Published: Thu, 17 Dec 2026 16:39:47 +0000
-  URL: https://inc42.com/features/inside-growws-ai-plan-cto-neeraj-singh-on-building-within-sebis-lines/
-  Summary: India’s investment tech platforms spent the last decade onboarding crores of first-time investors to open demat accounts. The next decade…
+- [Inc42] Supply Chain Startup Prozo Raises ₹330 Cr In L Catterton-Led Round
+  Published: Fri, 18 Dec 2026 07:28:32 +0000
+  URL: https://inc42.com/buzz/supply-chain-startup-prozo-raises-%e2%82%b9330-cr-in-l-catterton-led-round/
+  Summary: Supply chain startup Prozo has raised ₹330 Cr (about 36 Mn) in a Series C funding round led by global…
 
-- [Inc42] Can Yatra Take ixigo The Extra Mile?
-  Published: Thu, 17 Dec 2026 15:57:20 +0000
-  URL: https://inc42.com/buzz/can-yatra-take-ixigo-the-extra-mile/
-  Summary: ixigo has built its business around helping travellers book trains, buses, and flights. It now wants to sell more hotel…
+- [Inc42] CRED Slashes FY26 Operating Loss 46% To ₹159 Cr, Revenue Up 4%
+  Published: Fri, 18 Dec 2026 07:28:15 +0000
+  URL: https://inc42.com/buzz/cred-slashes-fy26-operating-loss-46-to-%e2%82%b9159-cr-revenue-up-4/
+  Summary: Fintech unicorn CRED reported a 4% increase in consolidated operating revenue to ₹2,846 Cr in FY26 from ₹2,735 Cr in…
 
-- [Entrackr] PhonePe retains lead with 11.1 Bn UPI transactions in Nov; G-Pay records 7.76 Bn
-  Published: Thu, 17 Dec 2026 16:54:18 +0530
-  URL: https://entrackr.com/news/phonepe-retains-lead-with-111-bn-upi-transactions-in-nov-g-pay-records-776-bn-12918440
-  Summary: PhonePe retained its lead in the Unified Payments Interface (UPI) ecosystem with 11.1 billion transactions in November, followed by Google Pay with 7.76 billion transactions, according to data released by the National Pa
+- [Inc42] Blume Ventures To Close Fifth Fund At ₹2,400 Cr To Back Deeptech, AI Startups
+  Published: Fri, 18 Dec 2026 06:31:11 +0000
+  URL: https://inc42.com/buzz/blume-ventures-to-close-fifth-fund-at-%e2%82%b92400-cr-to-back-deeptech-ai-startups/
+  Summary: VC firm Blume Ventures is set to close its fifth flagship fund, Fund V, at ₹2,400 Cr (about $260 Mn)…
 
-- [Entrackr] Plutas.ai raises Rs 12.5 Cr in seed round led by Next Bharat Ventures
-  Published: Thu, 17 Dec 2026 16:49:16 +0530
-  URL: https://entrackr.com/snippets/plutasai-raises-rs-125-cr-in-seed-round-led-by-next-bharat-ventures-12918659
-  Summary: Hyderabad-based climate-risk intelligence and insurance technology startup Plutas.ai has raised Rs 12.5 crore in a seed funding round led by Next Bharat Ventures (NBV). The company will use the fresh capital to develop n
+- [Inc42] Moody’s Cuts Ola Consumer’s Rating To Lowest Grade After $66 Mn Loan Default
+  Published: Fri, 18 Dec 2026 05:36:36 +0000
+  URL: https://inc42.com/buzz/moodys-cuts-ola-consumers-rating-to-lowest-grade-after-66-mn-loan-default/
+  Summary: Moody’s Ratings has downgraded Ola Consumer parent ANI Technologies’ corporate family rating to ‘C’, its lowest category, from ‘Caa1’ after…
 
-- [Entrackr] YourNest VC leads Rs 10 Cr round in clean energy startup Hylan Power One
-  Published: Thu, 17 Dec 2026 14:11:18 +0530
-  URL: https://entrackr.com/snippets/yournest-vc-leads-rs-10-cr-round-in-clean-energy-startup-hylan-power-one-12918053
-  Summary: Bengaluru-based deeptech startup Hylan Power One has raised Rs 10 crore in a funding round led by YourNest Venture Capital, with participation from Theia Ventures. The investment marks the second deal from YourNest’s rec
+- [Entrackr] CRED reports Rs 2,846 Cr revenue and Rs 159 Cr operating loss in FY26
+  Published: Fri, 18 Dec 2026 14:06:53 +0530
+  URL: https://entrackr.com/news/cred-reports-rs-2846-cr-revenue-and-rs-159-cr-operating-loss-in-fy26-12921209
+  Summary: Fintech unicorn CRED reported operating revenue of Rs 2,846 crore in FY26, registering 4% year-on-year growth. The company also reduced its operating losses by 46% to Rs 159 crore during the fiscal year, according to a p
 
-- [Entrackr] Exclusive: Rio Innobev set to raise Rs 41 Cr at 2X valuation jump
-  Published: Thu, 17 Dec 2026 13:49:59 +0530
-  URL: https://entrackr.com/exclusive/exclusive-rio-innobev-set-to-raise-rs-41-cr-at-2x-valuation-jump-12917954
-  Summary: Rio Innobev, the company behind the RIO-branded beverages, is set to raise Rs 41.26 crore (approximately $4.5 million) from S.R. Foundation after a gap of over 1.5 years. In April 2025, the company raised Rs 10 crore in 
+- [Entrackr] Truecaller to acquire AI voice assistant startup TaskGenie, creator of hiRobin
+  Published: Fri, 18 Dec 2026 14:01:14 +0530
+  URL: https://entrackr.com/snippets/truecaller-to-acquire-ai-voice-assistant-startup-taskgenie-creator-of-hirobin-12921223
+  Summary: Truecaller has entered into an agreement to acquire 100% of the shares in TaskGenie, an India-based AI startup that develops the AI-powered call assistant application hiRobin. The proposed acquisition will expand Truecal
 
-- [Entrackr] Artha Venture Fund II closes at Rs 619 Cr
-  Published: Thu, 17 Dec 2026 11:53:44 +0530
-  URL: https://entrackr.com/snippets/artha-venture-fund-ii-closes-at-rs-619-cr-12917444
-  Summary: Artha Group has announced the final close of its second early-stage micro venture capital fund, Artha Venture Fund II (AVF II), at Rs 619 crore, exceeding its initial target of Rs 500 crore by 24%. The fund also had a gr
+- [Entrackr] Purplle nears Rs 2,000 Cr revenue threshold in FY26; losses widen 41%
+  Published: Fri, 18 Dec 2026 13:28:52 +0530
+  URL: https://entrackr.com/fintrackr/purplle-nears-rs-2000-cr-revenue-threshold-in-fy26-losses-widen-41-12921139
+  Summary: India’s beauty and personal care market has seen a shift towards online shopping, with platforms such as Nykaa and Purplle expanding their presence through wider brand selections, exclusive beauty labels and offline dist
+
+- [Entrackr] Jungle Ventures' Atomberg bet delivers 3.34X return; partner Arpit Beri explains the bet
+  Published: Fri, 18 Dec 2026 11:38:43 +0530
+  URL: https://entrackr.com/interview/jungle-ventures-atomberg-bet-delivers-334x-return-partner-arpit-beri-explains-the-bet-12920657
+  Summary: Jungle Ventures has secured a 3.34X return on its investment in Atomberg, as the consumer appliances company entered the public markets. The Singapore-based venture capital firm invested around $30 million in the company
+
+- [Entrackr] Blume Ventures closes fifth fund at $260 Mn
+  Published: Fri, 18 Dec 2026 11:18:30 +0530
+  URL: https://entrackr.com/snippets/blume-ventures-closes-fifth-fund-at-260-mn-12920601
+  Summary: Early-stage venture capital firm Blume Ventures has closed its fifth flagship fund at Rs 2,400 crore ($260 million), taking its total assets under management to around $900 million. The new fund will invest in 30-35 star
 
 - [TechCrunch] Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it
   Published: Fri, 18 Dec 2026 01:32:25 +0000
@@ -174,7 +193,7 @@
   Summary: Googlebooks just got an early preview of a new Apps Lab feature that lets you run Linux apps in their own windows alongside native Android apps, rather than going through the Terminal app. When we tested several Googlebo
 
 - [BBC Tech] Anthropic unveils hundreds of potential biological AI discoveries
-  Published: Fri, 18 Dec 2026 03:17:44 GMT
+  Published: Fri, 18 Dec 2026 07:06:04 GMT
   URL: https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss
   Summary: The tech giant is offering scientists up to $100m in grants to investigate its findings.
 
@@ -183,7 +202,7 @@
   URL: https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss
   Summary: A large part was linked to an unprecedented $6.3bn heist on the Binance exchange.
 
-- [BBC Tech] 'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking
+- [BBC Tech] 'Chaos phase of cyber-security is here' - how one AI tool is supercharging hacking
   Published: Fri, 18 Dec 2026 00:32:48 GMT
   URL: https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss
   Summary: There has been an explosion in hacking in the last two months, hitting services and big brands alike.
