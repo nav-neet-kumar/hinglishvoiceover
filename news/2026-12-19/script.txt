@@ -2,14 +2,12 @@ AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/ma
 
 क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
 
-सबसे पहले WhatsApp से जुड़ी बड़ी खबर। WhatsApp ने India में SIM binding roll out कर दी है, और users को चेतावनी दी है कि ऐसा न करने पर उनका service deactivation हो सकता है। 
+सबसे पहले India के EV sector की बड़ी खबर। Tiger Global-backed EV infrastructure startup Battery Smart ने SEBI के पास DRHP फाइल कर दिया है, जिसके तहत कंपनी IPO के जरिए सोलह सौ पचास करोड़ रुपये जुटाने की तैयारी में है। 
 
-अब semiconductor sector की बात, जहां IT ministry यानी MeitY ने India Semiconductor Mission के दूसरे चरण के design pillar के लिए guidelines जारी कर दी हैं। 
+अब semiconductor sector की बात, जहाँ MeitY ने India Semiconductor Mission के दूसरे चरण के design pillar के लिए नए guidelines जारी कर दिए हैं। 
 
-वहीं AI models की दुनिया में, Google ने नया Gemini Helium AI model लॉन्च किया है, जो coding costs को कम करने में मदद करेगा और month-old Gemini 4 Hydro को replace करेगा। 
+वहीं consumer tech बाजार से जुड़ी खबर में, DJI India ने semiconductors और storage जैसे key components की बढ़ती लागत का हवाला देते हुए उन्नीस दिसंबर से अपने selected products के दामों में price revision की घोषणा कर दी है। 
 
-इधर drone technology से जुड़ी खबर में, Chinese tech company DJI की India arm ने semiconductors और storage जैसे key components की बढ़ती लागत का हवाला देते हुए select products के लिए price revision की घोषणा कर दी है। 
-
-अंत में AI leadership से जुड़ी खबर। Google DeepMind के interpretability lead Neel Nanda ने अपने पद से इस्तीफा दे दिया है और चेतावनी दी है कि AI safety का काम पीछे चल रहा है। 
+अंत में AI-powered fintech space की खबर। Chiratae Ventures के नेतृत्व में wealthtech platform WealthQ ने seed round में बाईस करोड़ रुपये जुटाए हैं। 
 
 ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
