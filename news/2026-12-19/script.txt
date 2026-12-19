@@ -1,0 +1,15 @@
+AUDIO_URL: https://raw.githubusercontent.com/nav-neet-kumar/hinglishvoiceover/main/news/2026-12-19/audio.wav
+
+क्या आपको पता है, आज की tech दुनिया में कुछ ऐसे updates आए हैं, जो आपकी digital life और India के future से जुड़े हैं।
+
+सबसे पहले WhatsApp से जुड़ी बड़ी खबर। WhatsApp ने India में SIM binding roll out कर दी है, और users को चेतावनी दी है कि ऐसा न करने पर उनका service deactivation हो सकता है। 
+
+अब semiconductor sector की बात, जहां IT ministry यानी MeitY ने India Semiconductor Mission के दूसरे चरण के design pillar के लिए guidelines जारी कर दी हैं। 
+
+वहीं AI models की दुनिया में, Google ने नया Gemini Helium AI model लॉन्च किया है, जो coding costs को कम करने में मदद करेगा और month-old Gemini 4 Hydro को replace करेगा। 
+
+इधर drone technology से जुड़ी खबर में, Chinese tech company DJI की India arm ने semiconductors और storage जैसे key components की बढ़ती लागत का हवाला देते हुए select products के लिए price revision की घोषणा कर दी है। 
+
+अंत में AI leadership से जुड़ी खबर। Google DeepMind के interpretability lead Neel Nanda ने अपने पद से इस्तीफा दे दिया है और चेतावनी दी है कि AI safety का काम पीछे चल रहा है। 
+
+ऐसी ही updates के लिए TechWestNews को Follow करना न भूलें, Thank You!
